@@ -29,8 +29,7 @@
  */
 import { execFile, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { runInNewContext } from 'node:vm';
@@ -801,21 +800,21 @@ function countOf(text: string, token: string): number {
  * plugin's client sources instead of mutating the workspace. `src/client/**`
  * in `packages/plugin-dsh` is never touched: parallel suites (ui-structure,
  * editor-client) never see a probe file or a modified `editor/index.js`, and a
- * killed test cannot leave the working tree dirty. The copy lives in the OS
- * temp dir; `node_modules/esbuild` is a junction to the installed package so
- * the copied `scripts/build-client.mjs` resolves its dependency exactly like
- * the real script. `inject(copyRoot)` may add/modify files inside the copy.
+ * killed test cannot leave the working tree dirty. The copy lives under the
+ * ignored plugin `node_modules` directory so the copied `scripts/build-client.mjs`
+ * resolves esbuild and the CodeMirror packages from the installed dependency
+ * tree, including on runners where the checkout and OS temp dir are on different
+ * drives. `inject(copyRoot)` may add/modify files inside the copy.
  * The copy is always removed in `finally`; `inject` throwing also cleans up.
  */
 function runBuildWithProbeCopy(inject?: (copyRoot: string) => void): RunResult {
-  const copyRoot = mkdtempSync(join(tmpdir(), 'prs-plugin-build-probe-'));
+  const probeParent = join(PLUGIN_ROOT, 'node_modules');
+  mkdirSync(probeParent, { recursive: true });
+  const copyRoot = mkdtempSync(join(probeParent, '.prs-build-probe-'));
   try {
     mkdirSync(join(copyRoot, 'scripts'), { recursive: true });
     cpSync(BUILD_SCRIPT, join(copyRoot, 'scripts', 'build-client.mjs'));
     cpSync(join(PLUGIN_ROOT, 'src', 'client'), join(copyRoot, 'src', 'client'), { recursive: true });
-    // The copied builder resolves esbuild + the CodeMirror packages through this
-    // junction to the installed dependency tree (a junction needs no admin rights).
-    symlinkSync(join(PLUGIN_ROOT, 'node_modules'), join(copyRoot, 'node_modules'), 'junction');
     if (inject) inject(copyRoot);
     return runNode([join(copyRoot, 'scripts', 'build-client.mjs')]);
   } finally {

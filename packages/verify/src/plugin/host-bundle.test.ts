@@ -230,7 +230,7 @@ function runHostBuildAsync(): Promise<RunResult> {
  * `node_modules/pnpm`), else cmd.exe with quoted args. Mirrors
  * `scripts/pack-plugin.mjs`.
  */
-function pnpmInvocation(args: string[]): { command: string; args: string[] } {
+function pnpmInvocation(args: string[]): { command: string; args: string[]; verbatim?: boolean } {
   const execPath = process.env.npm_execpath;
   if (typeof execPath === 'string' && /pnpm/i.test(basename(execPath)) && existsSync(execPath)) {
     if (/\.(?:c?js|mjs)$/i.test(execPath)) return { command: process.execPath, args: [execPath, ...args] };
@@ -246,7 +246,7 @@ function pnpmInvocation(args: string[]): { command: string; args: string[] } {
   if (process.platform === 'win32') {
     const quote = (value: string): string => (/[\s"&|<>^]/.test(value) ? '"' + value.replace(/"/g, '\\"') + '"' : value);
     const line = ['pnpm', ...args.map(quote)].join(' ');
-    return { command: process.env.ComSpec ?? 'cmd.exe', args: ['/d', '/s', '/c', '"' + line + '"'] };
+    return { command: process.env.ComSpec ?? 'cmd.exe', args: ['/d', '/s', '/c', '"' + line + '"'], verbatim: true };
   }
   return { command: 'pnpm', args };
 }
@@ -259,6 +259,7 @@ function runPnpm(args: string[], cwd: string, timeout: number): RunResult {
     timeout,
     windowsHide: true,
     maxBuffer: 32 * 1024 * 1024,
+    ...(invocation.verbatim === true ? { windowsVerbatimArguments: true } : {}),
   });
   return { status: result.status, stdout: result.stdout ?? '', stderr: result.stderr ?? '' };
 }

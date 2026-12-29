@@ -56,7 +56,8 @@ function runNodeScript(scriptPath) {
  * {shell:true, args})` triggers DEP0190 and breaks on paths with spaces):
  *  1. `npm_execpath` when the parent script was started by pnpm;
  *  2. a `pnpm.exe` / `node_modules/pnpm/pnpm.exe` found on PATH (Windows) or `pnpm` (POSIX);
- *  3. last resort on Windows: `cmd.exe /d /s /c` with explicitly quoted arguments.
+ *  3. last resort on Windows: `cmd.exe /d /s /c` with explicitly quoted arguments
+ *     passed verbatim (Node must not add a second layer of quoting).
  */
 function pnpmInvocation(args) {
   const execPath = process.env.npm_execpath;
@@ -79,7 +80,7 @@ function pnpmInvocation(args) {
   if (process.platform === 'win32') {
     const quote = (value) => (/[\s"&|<>^]/.test(value) ? '"' + value.replace(/"/g, '\\"') + '"' : value);
     const line = ['pnpm', ...args.map(quote)].join(' ');
-    return { command: process.env.ComSpec ?? 'cmd.exe', args: ['/d', '/s', '/c', '"' + line + '"'] };
+    return { command: process.env.ComSpec ?? 'cmd.exe', args: ['/d', '/s', '/c', '"' + line + '"'], verbatim: true };
   }
   return { command: 'pnpm', args };
 }
@@ -87,7 +88,13 @@ function pnpmInvocation(args) {
 /** Runs pnpm and captures stdout/stderr. */
 function runPnpm(args, cwd) {
   const invocation = pnpmInvocation(args);
-  return spawnSync(invocation.command, invocation.args, { cwd, encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
+  return spawnSync(invocation.command, invocation.args, {
+    cwd,
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 32 * 1024 * 1024,
+    ...(invocation.verbatim === true ? { windowsVerbatimArguments: true } : {}),
+  });
 }
 
 /* -------------------------------------------------------------------------- */
