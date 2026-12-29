@@ -1032,6 +1032,9 @@ beforeAll(() => {
 
   if (existsSync(tgzPath)) {
     addResult = runPnpm(['add', tgzPath, '--ignore-scripts', '--offline'], consumerDir, 240_000);
+    if (addResult.status !== 0 && /ERR_PNPM_NO_OFFLINE_META|ERR_PNPM_META_FETCH_FAIL/.test(`${addResult.stdout}\n${addResult.stderr}`)) {
+      addResult = runPnpm(['add', tgzPath, '--ignore-scripts'], consumerDir, 240_000);
+    }
   }
 
   // Isolated smoke: child node, cwd = consumer, only the installed tarball + temp deck copy.
@@ -1786,7 +1789,7 @@ describe('release tarball (pnpm pack)', () => {
 /* -------------------------------------------------------------------------- */
 
 describe('isolated consumer without checkout (tarball + pnpm add, hoisted linker like the profile)', () => {
-  it('installs offline into a temp consumer: node_modules/@madteacher/dsh-presentation-studio is a REAL directory with no workspace sources next to it; all 12 runtime dependencies are installed', () => {
+  it('installs into a temp consumer (offline when metadata is cached, online fallback on a clean runner): node_modules/@madteacher/dsh-presentation-studio is a REAL directory with no workspace sources next to it; all 12 runtime dependencies are installed', () => {
     expect(addResult.status, `pnpm add failed:\n${addResult.stderr}\n${addResult.stdout}`).toBe(0);
     expect(existsSync(installedDir), 'installed package directory').toBe(true);
     const stat = lstatSync(installedDir);
