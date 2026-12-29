@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.vite/
+.tsbuild/
+
+# Spike code is never committed; reports live in docs/spikes/ and stay tracked.
+# Exception: SPIKE-05 (T6.1) is a reproducible probe required by the task — spikes/local-model/ is tracked.
+spikes/*
+!spikes/local-model/
+!docs/spikes/
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Eval local run-dirs (T6.1): deck sources, logs, run.json, reports and run-summary are tracked;
+# per-deck generated artifacts are reproducible by `--score` (build/ is covered by `build/` above).
+eval/runs/**/decks/*/export/
+eval/runs/**/decks/*/thumbnails/
+eval/runs/**/decks/*/deck.json
+eval/runs/**/decks/*/.git/
+eval/runs/**/screenshots/
+# Ingest artifacts under decks/*/build/ingest/ are written by ingest_prepare/outline_write and
+# are NOT reproducible from the deck sources: they are force-added to git explicitly (the deck's
+# own .gitignore ignores build/), so the ingest criterion stays re-scorable from the run-dir.
+
+# Logs
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Release artifacts and local tooling
+*.tgz
+coverage/
+.pnpm-store/
+*.tsbuildinfo
+.idea/
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db

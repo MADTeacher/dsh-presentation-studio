@@ -1,0 +1,20 @@
+---
+id: diagram-4
+layout: diagram
+title: "Линейное пробирование: идём по кругу вправо"
+notes: |2-
+  Конкретный сценарий при m = 8. Сначала вставили cat: h(cat) mod 8 = 6, ячейка 6 свободна — cat лёг туда. Теперь вставляем ape: h(ape) = 96790, 96790 mod 8 = 6. Ячейка 6 занята, причём там другой ключ. Линейное пробирование с шагом 1 проверяет (6 + 1) mod 8 = 7 — свободна, кладём ape туда. При поиске ape мы повторим тот же путь: 6 → 7. Если ключ отсутствует, поиск остановится на первой пустой ячейке. Если пробирование дошло до конца массива, оно заворачивает к индексу 0 — отсюда взятие по модулю m. Именно привычка ходить строго вправо порождает главную проблему — первичные кластеры: занятые ячейки сливаются в длинные непрерывные отрезки, и чем длиннее отрезок, тем выше шанс, что новый ключ в него попадёт.
+---
+<h2 data-slot="title" data-id="title">Линейное пробирование: идём по кругу вправо</h2>
+<pre data-slot="diagram" data-id="diagram" class="mermaid">flowchart LR
+  S0["0: —"] ~~~ S1["1: —"] ~~~ S2["2: —"] ~~~ S3["3: —"] ~~~ S4["4: —"] ~~~ S5["5: —"] ~~~ S6["6: cat&lt;br/&gt;занято"] -->|"+1"| S7["7: ape&lt;br/&gt;ape → 7"]
+  classDef empty fill:#f8fafc,stroke:#cbd5e1,color:#64748b
+  classDef occupied fill:#fff7ed,stroke:#c2410c,color:#9a3412
+  classDef target fill:#eff6ff,stroke:#1d4ed8,color:#1e40af
+  class S0,S1,S2,S3,S4,S5 empty
+  class S6 occupied
+  class S7 target
+  linkStyle default stroke:#1d4ed8,stroke-width:2px
+  linkStyle 6 stroke:#1d4ed8,stroke-width:3px
+</pre>
+<p data-slot="caption" data-id="caption">ape претендует на ячейку 6 ($h(ape) \bmod 8 = 6$), но там cat; шаг +1 ведёт в свободную ячейку 7.</p>

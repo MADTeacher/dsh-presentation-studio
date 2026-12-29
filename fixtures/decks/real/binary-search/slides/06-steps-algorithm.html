@@ -1,0 +1,15 @@
+---
+id: algorithm-steps
+layout: steps
+title: Шаги алгоритма
+notes: |
+  Показывать шаги по фрагментам, задавая классу состояние lo/hi после каждого шага.
+  Сверить с ручной трассировкой на массиве [2, 5, 8, 12, 16, 23, 38, 56] и x = 23.
+---
+<h2 data-slot="title" data-id="title">Шаги алгоритма</h2>
+<p data-slot="steps" data-id="step-1"><strong>Шаг 1.</strong> Начало: $lo = 0$, $hi = n - 1$ — элемент может быть где угодно.</p>
+<p data-slot="steps" data-id="step-2"><strong>Шаг 2.</strong> Вычислить середину $mid = \lfloor (lo + hi) / 2 \rfloor$.</p>
+<p data-slot="steps" data-id="step-3"><strong>Шаг 3.</strong> Если $a[mid] = x$ — ответ найден, вернуть $mid$.</p>
+<p data-slot="steps" data-id="step-4"><strong>Шаг 4.</strong> Если $a[mid] &lt; x$ — искать справа: $lo = mid + 1$.</p>
+<p data-slot="steps" data-id="step-5"><strong>Шаг 5.</strong> Иначе искать слева: $hi = mid - 1$.</p>
+<p data-slot="steps" data-id="step-6"><strong>Шаг 6.</strong> Повторять, пока $lo \le hi$; интервал пуст — вернуть «не найдено».</p>

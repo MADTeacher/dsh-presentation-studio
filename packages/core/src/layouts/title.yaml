@@ -1,0 +1,22 @@
+id: title
+name: Титул
+purpose: Название доклада, подзаголовок и метаданные
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: subtitle
+    required: true
+    kinds: [text, heading]
+  - id: meta
+    required: true
+    kinds: [text, list, heading]
+constraints: {}
+template: |
+  <h1 data-slot="title" data-id="title">Заголовок презентации</h1>
+  <p data-slot="subtitle" data-id="subtitle">Подзаголовок доклада</p>
+  <p data-slot="meta" data-id="meta">Автор · 2026</p>
+example: |
+  <h1 data-slot="title" data-id="title">Бинарный поиск</h1>
+  <p data-slot="subtitle" data-id="subtitle">Алгоритм, который делит задачу пополам</p>
+  <p data-slot="meta" data-id="meta">Доклад · 2026</p>

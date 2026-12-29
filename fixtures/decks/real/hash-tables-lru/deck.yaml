@@ -1,0 +1,5 @@
+format: 1
+id: hash-tables-lru
+title: "Хеш-таблицы: от коллизий до LRU-кэша"
+theme: default
+aspect: "16:9"

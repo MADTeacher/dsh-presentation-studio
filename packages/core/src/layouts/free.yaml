@@ -1,0 +1,16 @@
+id: free
+name: Свободный
+purpose: Произвольная композиция с ручным позиционированием
+slots: []
+constraints: {}
+template: |
+  <h2 data-id="title">Свободный слайд</h2>
+example: |
+  <style>
+    .accent {
+      color: var(--prs-color-accent);
+    }
+  </style>
+  <h2 data-id="title">Свободный слайд</h2>
+  <img data-id="figure" src="../assets/scheme.svg" alt="Схема" data-locked="true" style="left: 120px; top: 240px; width: 640px; height: 360px">
+  <p data-id="note" class="accent">Подпись к схеме</p>

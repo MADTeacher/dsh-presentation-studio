@@ -1,0 +1,390 @@
+/*
+ * layouts.css — раскладки каталога v1 (SPEC §5) по `data-layout` / `data-slot`.
+ * Слот — прямоугольник в px холста 1920×1080; элемент верхнего уровня с `data-slot`
+ * позиционируется абсолютно внутри него, reveal только масштабирует. DOM-обёртки
+ * для слотов не создаются. Только `var(--prs-*)` (ADR-06).
+ *
+ * Геометрия (все выражения — через токены), T1.3b (M3):
+ *   S  = поле слайда                 --prs-space-slide
+ *   T  = высота строки заголовка     --prs-size-h2 × --prs-line-height
+ *   B  = верх тела                   S + T + --prs-space-title
+ *   H  = высота тела                 canvas-height − 2S − T − --prs-space-title
+ *                                     (тело заканчивается за S до нижнего края)
+ *   W  = ширина контента             canvas-width − 2S
+ *   C  = ширина колонки              (W − --prs-space-column) / 2
+ *   G  = зазор между телом и подписью/«дальше»  --prs-space-element
+ *
+ * Нижние элементы caption в image-focus/diagram/table занимают собственную полосу у
+ * нижнего поля S: тело укорачивается на G + высоту строки caption
+ * (T3.7: --prs-size-caption × --prs-line-height = 28 × 1.4 = 39.2px).
+ * Потоковые раскладки без абсолютного наложения: `steps` — grid-строки шагов;
+ * `summary` (T1.5c п.14) — flex-колонка body: `points` растягивается, `next`
+ * прижат к низу и занимает полосу своей фактической высоты; `quote` (T1.5c) —
+ * flex-колонка `text` → `author` (T3.7: автор идёт сразу за текстом с зазором
+ * G, а не прижат к нижнему краю). `two-col` (T3.7): заголовок колонки h3
+ * резервирует две строки — контент колонок стартует на одной высоте.
+ */
+
+/* Элемент слота: абсолютная позиция, без внешних отступов; переполнение видно lint (scrollWidth). */
+.prs-slide:not([data-layout="free"]) > [data-slot] {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Заголовок слайда — общий для всех раскладок, кроме `title` и `section`. */
+.prs-slide[data-layout] > [data-slot="title"] {
+  left: var(--prs-space-slide);
+  top: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  /* T1.5c K3: одна строка — минимум line-height, но height: auto, чтобы inline
+     <code>/KaTeX в h2 не обрезались (раньше фиксированная высота давала L002).
+     T3.7: заголовок с инлайн-формулой получает всю ширину холста (96…1920),
+     чтобы формула в кегль заголовка (h2 56px) не переносила строку: 24
+     load-factor при 56px KaTeX занимает 1779px > 1728px (две строки → L003
+     с таблицей). Обычные заголовки сохраняют W = 1728; текст формулы в 24
+     заканчивается на 1874.6px, т.е. внутри холста, L001/L013 чисты. */
+  min-height: calc(var(--prs-size-h2) * var(--prs-line-height));
+  height: auto;
+  font-size: var(--prs-size-h2);
+  line-height: calc(var(--prs-size-h2) * var(--prs-line-height));
+}
+.prs-slide[data-layout]:not([data-layout="title"]):not([data-layout="section"]) > [data-slot="title"]:has(.katex) {
+  width: calc(var(--prs-canvas-width) - var(--prs-space-slide));
+}
+
+/* Тело: верх/ширина/высота, общие для большинства раскладок (с нижним полем S). */
+.prs-slide[data-layout] > [data-slot="bullets"],
+.prs-slide[data-layout] > [data-slot="points"],
+.prs-slide[data-layout] > [data-slot="table"],
+.prs-slide[data-layout] > [data-slot="diagram"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+
+/* Две колонки: left/right */
+.prs-slide[data-layout] > [data-slot="left"],
+.prs-slide[data-layout] > [data-slot="code"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(
+    (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+.prs-slide[data-layout] > [data-slot="right"],
+.prs-slide[data-layout] > [data-slot="notes"],
+.prs-slide[data-layout] > [data-slot="text"] {
+  left: calc(
+    var(--prs-space-slide) + var(--prs-space-column) +
+      (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(
+    (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+
+/* --- title: титул --- */
+.prs-slide[data-layout="title"] > [data-slot="title"] {
+  left: 0;
+  top: calc(
+    var(--prs-canvas-height) * 0.5 - var(--prs-size-h1) * var(--prs-line-height) * 2.5
+  );
+  width: 100%;
+  height: auto;
+  text-align: center;
+  font-size: var(--prs-size-h1);
+  line-height: calc(var(--prs-size-h1) * var(--prs-line-height));
+}
+.prs-slide[data-layout="title"] > [data-slot="subtitle"] {
+  left: 0;
+  top: calc(var(--prs-canvas-height) * 0.5 + var(--prs-space-element));
+  width: 100%;
+  height: auto;
+  text-align: center;
+  font-size: var(--prs-size-h3);
+  color: var(--prs-color-muted);
+}
+.prs-slide[data-layout="title"] > [data-slot="meta"] {
+  left: 0;
+  bottom: var(--prs-space-slide);
+  width: 100%;
+  height: auto;
+  text-align: center;
+  font-size: var(--prs-size-small);
+  color: var(--prs-color-muted);
+}
+
+/* --- section: раздел --- */
+.prs-slide[data-layout="section"] > [data-slot="number"] {
+  left: var(--prs-space-slide);
+  top: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-h3);
+  color: var(--prs-color-accent);
+}
+.prs-slide[data-layout="section"] > [data-slot="title"] {
+  left: var(--prs-space-slide);
+  top: calc(
+    var(--prs-space-slide) + var(--prs-size-h3) * var(--prs-line-height) + var(--prs-space-element)
+  );
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-h1);
+  line-height: calc(var(--prs-size-h1) * var(--prs-line-height));
+}
+
+/* --- bullets / summary: списки --- */
+.prs-slide[data-layout="bullets"] > [data-slot="bullets"],
+.prs-slide[data-layout="summary"] > [data-slot="points"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* --- code-walk / code-full: код --- */
+/* T3.7: карточка <pre> (он же слот code) — по высоте контента: фон и рамка
+   заканчиваются сразу за последней строкой + padding, а не тянутся на 785.59px
+   слота (раньше 7-строчный листинг давал 465px пустоты в рамке). Область
+   слота/ёмкость не меняются: top 198.39, ширина 832/1728, нижняя граница тела
+   984 (785.59px); maxLines в YAML по-прежнему измеренный floor:
+   code-walk 26px/39 → 18 строк (752px), code-full 24px/36 → 20 строк (770px).
+   Переполнение >maxLines ловит L011; 19/21-строчная карточка выходит за 984,
+   но остаётся в холсте (L013 не дублирует). */
+.prs-slide[data-layout="code-walk"] > [data-slot="code"],
+.prs-slide[data-layout="code-full"] > [data-slot="code"] {
+  height: auto;
+}
+.prs-slide[data-layout="code-full"] > [data-slot="code"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  /* height: auto (T3.7) — см. общий блок code-walk / code-full выше. */
+}
+/* T1.5c: code-full — «полный код» длинных листингов: шрифт --prs-size-small (24px),
+   line-height остаётся --prs-line-height-code (1.5 → строка 36px). Ёмкость области
+   слота (785.59 − 2×1 − 2×24 = 735.59; /36 = 20.43) → maxLines 20 (измерено в Chromium;
+   code-walk с 26px остаётся 18). T3.7: карточка auto-height (20 строк = 770px;
+   21-я выходит за 984 → L011, как и раньше), сама область до 984 не меняется. */
+.prs-slide[data-layout="code-full"] > [data-slot="code"],
+.prs-slide[data-layout="code-full"] > [data-slot="code"] pre,
+.prs-slide[data-layout="code-full"] > [data-slot="code"] code {
+  font-size: var(--prs-size-small);
+}
+
+/* --- image-focus: картинка крупно + подпись в собственной нижней полосе --- */
+.prs-slide[data-layout="image-focus"] > [data-slot="image"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title) - var(--prs-space-element) - var(--prs-size-caption) * var(--prs-line-height)
+  );
+}
+.prs-slide[data-layout="image-focus"] > [data-slot="caption"] {
+  left: var(--prs-space-slide);
+  bottom: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+/* T1.5c: object-fit: contain — и на сам шаблонный img[data-slot="image"] (раньше
+   только на потомка, поэтому fill растягивал 16:9 до 832×786), и на вложенные
+   img / figure > img. Собственные width/height слота не переопределяются. */
+.prs-slide[data-layout="image-focus"] > [data-slot="image"],
+.prs-slide[data-layout="image-side"] > [data-slot="image"] {
+  object-fit: contain;
+}
+.prs-slide[data-layout="image-focus"] > [data-slot="image"] img,
+.prs-slide[data-layout="image-side"] > [data-slot="image"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.prs-slide figure > img {
+  object-fit: contain;
+}
+
+/* --- image-side: картинка слева, текст справа (left = image) --- */
+.prs-slide[data-layout="image-side"] > [data-slot="image"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(
+    (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+
+/* --- two-col (T3.7): заголовок колонки резервирует две строки (h3 40px ×
+   line-height 1.4 × 2 = 112px). Один и тот же верх контента в обеих колонках,
+   даже если заголовок одной из них переносится (08-two-col: «Реальность:
+   распределение перекошено» → 112px, слева «Идеал: …» → те же 112px, списки
+   стартуют на 334.39px). Однострочные заголовки получают ровный верхний ряд;
+   min-height не меняет ширину/слоты и проверен Chromium на всех two-col
+   фикстур и реальных дек (контент остаётся в области тела до 984px). --- */
+.prs-slide[data-layout="two-col"] > [data-slot="left"] > h3:first-child,
+.prs-slide[data-layout="two-col"] > [data-slot="right"] > h3:first-child {
+  min-height: calc(var(--prs-size-h3) * var(--prs-line-height) * 2);
+}
+
+/* --- comparison: заголовки колонок --- */
+.prs-slide[data-layout="comparison"] > [data-slot="left"] > :first-child,
+.prs-slide[data-layout="comparison"] > [data-slot="right"] > :first-child {
+  color: var(--prs-color-accent);
+}
+
+/* --- steps: шаги — поток grid-строк в области тела, не абсолютное наложение --- */
+.prs-slide[data-layout="steps"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  row-gap: var(--prs-space-element);
+  padding-top: calc(
+    var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title)
+  );
+}
+.prs-slide[data-layout="steps"] > [data-slot="steps"] {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+/* --- diagram: SVG вписан в слот; подпись — в собственной нижней полосе --- */
+.prs-slide[data-layout="diagram"] > [data-slot="diagram"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title) - var(--prs-space-element) - var(--prs-size-caption) * var(--prs-line-height)
+  );
+}
+.prs-slide[data-layout="diagram"] > [data-slot="diagram"] svg {
+  width: 100%;
+  height: 100%;
+}
+.prs-slide[data-layout="diagram"] > [data-slot="caption"] {
+  left: var(--prs-space-slide);
+  bottom: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+
+/* --- table (T3.6; T3.7): строки — по контенту + padding ячеек, а не растянуты
+   на высоту слота (было 95–165px на строку). height: auto у table: бокс
+   таблицы заканчивается за последней строкой; ячейки — vertical-align: middle
+   (base.css). Ширина/левый край/верх прежние (1728, left 96, top 198.39),
+   L010/L016 не меняются.
+   Необязательная подпись caption — в собственной нижней полосе, как у
+   diagram/image-focus (bottom: S, высота строки --prs-size-caption ×
+   --prs-line-height = 39.2px → 944.8…984). :has-укорачивание слота больше не
+   нужно: таблица растёт от 198.39 вниз, а подпись занимает нижнюю полосу;
+   пересечение ловит L003. 6×5 с ячейками до 2 строк (~587px) влезает с
+   запасом; 3-строчные ячейки (778px, низ 976) наезжают на подпись. Без
+   caption таблица может занимать всю область тела до 984. --- */
+.prs-slide[data-layout="table"] > [data-slot="table"] {
+  height: auto;
+}
+.prs-slide[data-layout="table"] > [data-slot="caption"] {
+  left: var(--prs-space-slide);
+  bottom: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+
+/* --- quote: flex-колонка text → author (T1.5c; T3.7): цитата в 4 строки не
+   перекрывает автора; атрибуция идёт сразу за цитатой через row-gap
+   --prs-space-element (24px), а не прижата к нижнему краю (отрыв 39-quote
+   был 540.8px). Кегль атрибуции — --prs-size-caption (28px), как у подписей. --- */
+.prs-slide[data-layout="quote"] {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--prs-space-element);
+}
+.prs-slide[data-layout="quote"] > [data-slot="text"],
+.prs-slide[data-layout="quote"] > [data-slot="author"] {
+  position: static;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+}
+.prs-slide[data-layout="quote"] > [data-slot="text"] {
+  font-size: var(--prs-size-h2);
+  line-height: calc(var(--prs-size-h2) * var(--prs-line-height));
+}
+.prs-slide[data-layout="quote"] > [data-slot="author"] {
+  margin-top: 0;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+
+/* --- summary: итоги + «дальше» потоком (T1.5c п.14): flex-колонка в области
+   тела (padding-top = S + T + space-title); points растягивается на остаток,
+   next прижат к низу и занимает полосу своей фактической высоты (group h3+p,
+   а не только одна строка p). Раньше points имел фиксированную высоту под
+   одну строку next → next из h3+p (124.8px) перекрывал points на 56px (L003). --- */
+.prs-slide[data-layout="summary"] {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--prs-space-element);
+  padding-top: calc(
+    var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title)
+  );
+}
+.prs-slide[data-layout="summary"] > [data-slot="points"],
+.prs-slide[data-layout="summary"] > [data-slot="next"] {
+  position: static;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  bottom: auto;
+}
+.prs-slide[data-layout="summary"] > [data-slot="points"] {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.prs-slide[data-layout="summary"] > [data-slot="next"] {
+  margin-top: auto;
+  color: var(--prs-color-accent);
+}
+
+/* --- free: поток; стили — в <style> слайда --- */
+.prs-slide[data-layout="free"] > * + * {
+  margin-top: var(--prs-space-element);
+}
+/* T1.5c K2: data-locked — координаты холста (ADR-04); потоковый margin-top
+   сдвигал locked с inline top:160px до 184px. */
+.prs-slide[data-layout="free"] > [data-locked="true"] {
+  margin-top: 0;
+}
+.prs-slide[data-layout="free"] > [data-locked="true"] + * {
+  margin-top: 0;
+}

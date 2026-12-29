@@ -1,0 +1,20 @@
+---
+id: operations-table
+layout: table
+title: Running times of common operations
+notes: |
+  Read the table row by row. Hash tables win on average but lose the ordering guarantee.
+  A balanced tree keeps order and gives logarithmic operations in the worst case.
+---
+<h2 data-slot="title" data-id="title">Running times of common operations</h2>
+<table data-slot="table" data-id="table">
+  <thead>
+    <tr><th>Operation</th><th>Unsorted array</th><th>Sorted array</th><th>Hash table</th><th>Balanced tree</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Search</td><td>$O(n)$</td><td>$O(\log n)$</td><td>$O(1)$ expected</td><td>$O(\log n)$</td></tr>
+    <tr><td>Insert</td><td>$O(1)$</td><td>$O(n)$</td><td>$O(1)$ expected</td><td>$O(\log n)$</td></tr>
+    <tr><td>Delete</td><td>$O(n)$</td><td>$O(n)$</td><td>$O(1)$ expected</td><td>$O(\log n)$</td></tr>
+    <tr><td>Minimum</td><td>$O(n)$</td><td>$O(1)$</td><td>$O(n)$</td><td>$O(\log n)$</td></tr>
+  </tbody>
+</table>

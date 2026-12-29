@@ -1,0 +1,25 @@
+---
+id: merge-sort-steps
+layout: steps
+title: Merge sort step by step
+notes: |
+  Reveal one step at a time. Each step gets its fragment automatically.
+  At the combine step, stress that the merge is linear and that is what makes the whole algorithm fast.
+---
+<h2 data-slot="title" data-id="title">Merge sort step by step</h2>
+<div data-slot="steps" data-id="step-1" data-fragment="1">
+  <h3>Split</h3>
+  <p>Divide the list into two halves of equal size.</p>
+</div>
+<div data-slot="steps" data-id="step-2" data-fragment="2">
+  <h3>Sort</h3>
+  <p>Recursively sort each half until a half has one item.</p>
+</div>
+<div data-slot="steps" data-id="step-3" data-fragment="3">
+  <h3>Merge</h3>
+  <p>Merge the sorted halves in $O(n)$ time.</p>
+</div>
+<div data-slot="steps" data-id="step-4" data-fragment="4">
+  <h3>Done</h3>
+  <p>The whole list is sorted in $O(n \log n)$ time.</p>
+</div>

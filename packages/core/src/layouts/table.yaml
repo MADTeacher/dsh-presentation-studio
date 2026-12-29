@@ -1,0 +1,42 @@
+id: table
+name: Таблица
+purpose: Сравнение данных в таблице
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: table
+    required: true
+    kinds: [table]
+  - id: caption
+    required: false
+    kinds: [text]
+constraints:
+  maxRows: 6
+  maxColumns: 5
+  maxCellChars: 40
+template: |
+  <h2 data-slot="title" data-id="title">Заголовок слайда</h2>
+  <table data-slot="table" data-id="table">
+    <thead>
+      <tr><th>Критерий</th><th>Вариант A</th><th>Вариант B</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Скорость</td><td>Высокая</td><td>Средняя</td></tr>
+      <tr><td>Память</td><td>O(n)</td><td>O(log n)</td></tr>
+    </tbody>
+  </table>
+  <p data-slot="caption" data-id="caption">Вывод по таблице</p>
+example: |
+  <h2 data-slot="title" data-id="title">Сравнение структур данных</h2>
+  <table data-slot="table" data-id="table">
+    <thead>
+      <tr><th>Операция</th><th>Массив</th><th>Связный список</th><th>Хеш-таблица</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Поиск</td><td>O(n)</td><td>O(n)</td><td>O(1) в среднем</td></tr>
+      <tr><td>Вставка</td><td>O(n)</td><td>O(1)</td><td>O(1) в среднем</td></tr>
+      <tr><td>Память</td><td>Компактно</td><td>С указателями</td><td>С запасом</td></tr>
+    </tbody>
+  </table>
+  <p data-slot="caption" data-id="caption">Средний случай</p>

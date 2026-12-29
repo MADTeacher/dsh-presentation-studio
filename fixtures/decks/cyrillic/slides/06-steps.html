@@ -1,0 +1,25 @@
+---
+id: how-search-works
+layout: steps
+title: Как идёт поиск
+notes: |
+  Шаги появляются по одному. На втором шаге обратить внимание на округление вниз.
+  На четвёртом шаге спросить, почему цикл обязательно завершится.
+---
+<h2 data-slot="title" data-id="title">Как идёт поиск</h2>
+<div data-slot="steps" data-id="step-1" data-fragment="1">
+  <h3>Границы</h3>
+  <p>Задаём интервал поиска <code>[lo, hi]</code>.</p>
+</div>
+<div data-slot="steps" data-id="step-2" data-fragment="2">
+  <h3>Середина</h3>
+  <p>Считаем индекс середины: $mid = \lfloor (lo + hi) / 2 \rfloor$.</p>
+</div>
+<div data-slot="steps" data-id="step-3" data-fragment="3">
+  <h3>Сравнение</h3>
+  <p>Сравниваем <code>a[mid]</code> с искомым значением <code>x</code>.</p>
+</div>
+<div data-slot="steps" data-id="step-4" data-fragment="4">
+  <h3>Сужение</h3>
+  <p>Отбрасываем половину интервала и повторяем.</p>
+</div>

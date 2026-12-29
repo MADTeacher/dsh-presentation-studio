@@ -1,0 +1,24 @@
+---
+id: lru-4
+layout: code-full
+title: "LRU-кэш: узел и служебные операции"
+notes: |2-
+  Начинаем с каркаса. Node — узел двусвязного списка с полями key, val, prev и next. Ключ хранится в узле, чтобы при вытеснении можно было удалить его из map. LRUCache.__init__: cap — ёмкость, map — пустой словарь, то есть хеш-таблица; head и tail — фиктивные узлы-сентинелы, сразу связанные друг с другом. _remove(node) перебрасывает указатели соседей друг на друга: узел выпадает из списка за O(1). _add_front(node) вставляет узел сразу после head: четыре присваивания, тоже O(1). Благодаря сентинелам не нужно проверять None на границах списка. Обратите внимание: _remove требует, чтобы узел был в списке, а _add_front — чтобы он был отсоединён. В get и при обновлении существующего ключа мы сначала вызываем _remove, потом _add_front; новый узел сразу вставляем через _add_front.
+---
+<h2 data-slot="title" data-id="title">LRU-кэш: узел и служебные операции</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-python">class Node:
+    def __init__(self, key=None, val=None):
+        self.key, self.val = key, val
+        self.prev = self.next = None
+
+class LRUCache:
+    def __init__(self, cap):
+        self.cap, self.map = cap, {}
+        self.head, self.tail = Node(), Node()
+        self.head.next, self.tail.prev = self.tail, self.head
+    def _remove(self, node):
+        node.prev.next, node.next.prev = node.next, node.prev
+    def _add_front(self, node):
+        node.next, node.prev = self.head.next, self.head
+        self.head.next.prev = node
+        self.head.next = node</code></pre>

@@ -1,0 +1,24 @@
+---
+id: invariant
+layout: code-walk
+title: "Бинарный поиск: инвариант"
+notes: |
+  Это ключевой слайд лекции: инвариант «если x есть, то он в [lo, hi]» объясняет каждый шаг.
+  Проговорить, почему после сравнения с a[mid] одну половину можно безопасно отбросить.
+---
+<h2 data-slot="title" data-id="title">Бинарный поиск: инвариант</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-ts">// Инвариант: если x есть в a,
+// то lo ≤ index(x) ≤ hi
+let lo = 0;
+let hi = a.length - 1;
+while (lo &lt;= hi) {
+  const mid = Math.floor((lo + hi) / 2);
+  if (a[mid] === x) return mid;
+  if (a[mid] &lt; x) lo = mid + 1;  // x справа
+  else            hi = mid - 1;  // x слева
+}</code></pre>
+<ul data-slot="notes" data-id="list-notes">
+  <li data-id="n1">Каждая итерация уменьшает интервал вдвое: осталось $hi - lo + 1$ элементов</li>
+  <li data-id="n2">Цикл закончится, когда интервал пуст: $lo &gt; hi$ — элемента нет</li>
+  <li data-id="n3">Число итераций $\lfloor \log_2 n \rfloor + 1$: для $n = 10^6$ — не более 20</li>
+</ul>

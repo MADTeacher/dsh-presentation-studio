@@ -1,0 +1,25 @@
+---
+id: takeaways-free
+layout: free
+title: Итоги
+notes: |
+  Итоговый слайд с ручной позицией блоков: слева — что запомнить, справа — домашнее задание.
+  Показать, как locked-элементы позволяют собрать произвольную композицию.
+  Спросить, какой из четырёх пунктов слева дался тяжелее всего, и разобрать его на следующем занятии.
+---
+<h2 data-id="h-title" data-locked="true" style="left: 80px; top: 60px; width: 840px; height: 80px">Что запомнить</h2>
+<ul data-id="list-points" data-locked="true" style="left: 80px; top: 184px; width: 840px; height: 520px">
+  <li data-id="n1">Инвариант: ответ всегда в <code>a[lo..hi]</code></li>
+  <li data-id="n2">Каждый шаг делит интервал пополам: $O(\log n)$</li>
+  <li data-id="n3">Границы и сдвиги согласованы: <code>&lt;=</code> ↔ <code>mid ± 1</code>, <code>&lt;</code> ↔ <code>hi = mid</code></li>
+  <li data-id="n4">Прогнать крайние случаи: пустой массив, повторы, один элемент</li>
+</ul>
+<div data-id="box-homework" data-locked="true" style="left: 1000px; top: 160px; width: 840px; height: 520px">
+  <h3 data-id="h-homework">Домашнее задание</h3>
+  <p data-id="p-hw1">1. Реализовать <code>lower_bound</code> на полуинтервале <code>[lo, hi)</code>.</p>
+  <p data-id="p-hw2">2. Найти первый и последний индекс x в массиве с повторами за $O(\log n)$.</p>
+  <p data-id="p-hw3">3. Бонус: целочисленный квадратный корень бинарным поиском по ответу.</p>
+</div>
+<style>
+  .prs-slide [data-id="box-homework"] { background: var(--prs-color-code-bg); border-radius: 8px; padding: 24px; }
+</style>

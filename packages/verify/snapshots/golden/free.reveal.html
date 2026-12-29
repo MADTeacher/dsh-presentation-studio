@@ -1,0 +1,73 @@
+<section class="prs-slide" data-id="analysis-toolkit" data-layout="free">
+<h2 data-id="title" data-locked="true" style="left: 96px; top: 64px; width: 1728px; height: 84px">Algorithm analysis toolkit</h2>
+<div data-id="card-notation" class="panel" data-locked="true" style="left: 96px; top: 176px; width: 520px; height: 350px">
+  <h3 data-id="h-notation">Notation</h3>
+  <p data-id="p-notation">Big-O bounds the growth rate of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> as <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> grows.</p>
+  <p data-id="p-notation-classes">Common classes: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span>.</p>
+</div>
+<div data-id="card-recurrences" class="panel" data-locked="true" style="left: 664px; top: 176px; width: 520px; height: 350px">
+  <h3 data-id="h-recurrences">Recurrences</h3>
+  <p data-id="p-recurrences">A recurrence describes the cost of a recursive call:</p>
+  <p data-id="p-recurrences-formula"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mord">/2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></p>
+</div>
+<div data-id="card-structures" class="panel" data-locked="true" style="left: 1232px; top: 176px; width: 592px; height: 350px">
+  <h3 data-id="h-structures">Data structures</h3>
+  <p data-id="p-structures">The right structure can turn a linear scan into a logarithmic lookup.</p>
+  <p data-id="p-structures-example" class="accent">Sorted array + binary search = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> lookup.</p>
+</div>
+<!-- Locked elements may overlap: this badge sits across the two locked cards and is not an L003 defect. -->
+<div data-id="badge" class="badge" data-locked="true" style="left: 508px; top: 492px; width: 232px; height: 52px">Invariant first</div>
+<figure data-id="sequence-diagram" data-locked="true" class="prs-diagram" style="left: 96px; top: 560px; width: 600px; height: 490px"><svg xmlns="http://www.w3.org/2000/svg" id="prs-svg-sequence-diagram" class="mermaid mermaid-sequence" viewBox="-50 -10 575 465" width="100%" role="img" aria-roledescription="sequence" data-mermaid-version="13.0.0" style="max-width:575px;--_ab:var(--mermaid-actorBkg,#ffffff);--_ar:var(--mermaid-actorBorder,#2563eb);--_sw:var(--mermaid-strokeWidth,1px);--_at:var(--mermaid-actorTextColor,#1f2328);--_alc:var(--mermaid-actorLineColor,#1f2328);--_sc:var(--mermaid-signalColor,#1f2328);--_stc:var(--mermaid-signalTextColor,#1f2328);--_ff:var(--mermaid-fontFamily,&quot;Inter&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif);--_fs:var(--mermaid-fontSize,32px)" font-family="var(--_ff)" font-size="var(--_fs)"><g class="participants"><g class="participant participant-participant" data-id="C" data-ast="p:C"><line class="actor-line" data-id="C" x1="75" y1="65" x2="75" y2="379" stroke="var(--_alc)" stroke-width="2"/><g class="actor-top" data-id="C"><rect class="actor" fill="var(--_ab)" stroke="var(--_ar)" stroke-width="var(--_sw)" x="0" y="0" width="150" height="65" rx="3" ry="3"/><text class="actor actor-box" data-id="C" fill="var(--_at)" x="75" y="44" text-anchor="middle">Client</text></g><g class="actor-bottom" data-id="C"><rect class="actor" fill="var(--_ab)" stroke="var(--_ar)" stroke-width="var(--_sw)" x="0" y="379" width="150" height="65" rx="3" ry="3"/><text class="actor actor-box" data-id="C" fill="var(--_at)" x="75" y="423" text-anchor="middle">Client</text></g></g><g class="participant participant-participant" data-id="S" data-ast="p:S"><line class="actor-line" data-id="S" x1="344.7" y1="65" x2="344.7" y2="379" stroke="var(--_alc)" stroke-width="2"/><g class="actor-top" data-id="S"><rect class="actor" fill="var(--_ab)" stroke="var(--_ar)" stroke-width="var(--_sw)" x="234.23" y="0" width="220.94" height="65" rx="3" ry="3"/><text class="actor actor-box" data-id="S" fill="var(--_at)" x="344.7" y="44" text-anchor="middle">binarySearch</text></g><g class="actor-bottom" data-id="S"><rect class="actor" fill="var(--_ab)" stroke="var(--_ar)" stroke-width="var(--_sw)" x="234.23" y="379" width="220.94" height="65" rx="3" ry="3"/><text class="actor actor-box" data-id="S" fill="var(--_at)" x="344.7" y="423" text-anchor="middle">binarySearch</text></g></g></g><g class="messages"><g class="message" data-id="m:C&gt;S" data-ast="m:C&gt;S"><text class="messageText" data-id="m:C&gt;S" fill="var(--_stc)" x="208.35" y="126" text-anchor="middle">search(a, 27)</text><line class="messageLine0" fill="none" stroke="var(--_sc)" stroke-width="1.5" x1="76" y1="153" x2="340.7" y2="153"/><polygon class="arrowhead" points="332.8,148 342.8,153 332.8,158" fill="var(--_sc)" stroke="var(--_sc)" stroke-width="1"/></g><g class="message" data-id="m:S&gt;S" data-ast="m:S&gt;S"><text class="messageText" data-id="m:S&gt;S" fill="var(--_stc)" x="345.7" y="214" text-anchor="middle">mid = 1, a[1] = 27</text><path class="messageLine0" fill="none" stroke="var(--_sc)" stroke-width="1.5" d="M345.7,241C405.7,231 405.7,271 345.7,261"/><polygon class="arrowhead" points="352.67,267.23 343.63,260.65 354.32,257.37" fill="var(--_sc)" stroke="var(--_sc)" stroke-width="1"/></g><g class="message" data-id="m:S&gt;C" data-ast="m:S&gt;C"><text class="messageText" data-id="m:S&gt;C" fill="var(--_stc)" x="211.35" y="332" text-anchor="middle">return 1</text><line class="messageLine1" fill="none" stroke="var(--_sc)" stroke-width="1.5" stroke-dasharray="3, 3" x1="343.7" y1="359" x2="79" y2="359"/><polygon class="arrowhead" points="86.9,364 76.9,359 86.9,354" fill="var(--_sc)" stroke="var(--_sc)" stroke-width="1"/></g></g></svg></figure>
+<div data-id="card-reminder" class="panel" data-locked="true" style="left: 1040px; top: 560px; width: 784px; height: 300px">
+  <h3 data-id="h-reminder">Remember</h3>
+  <ul>
+    <li data-id="r1">State the invariant before the loop.</li>
+    <li data-id="r2">Count the work done on each level.</li>
+    <li data-id="r3">Check the best, worst and average cases.</li>
+  </ul>
+</div>
+<style>
+.panel {
+    background-color: var(--prs-color-code-bg);
+    background-image: url(../assets/grid.svg);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .accent {
+    color: var(--prs-color-accent);
+  }
+  .badge {
+    /* Flow-safe: «Вернуть в поток» drops data-locked + the inline box style, so
+       the badge must shrink to its text instead of becoming a full-width strip
+       over the heading (T4.7b M4). */
+    display: inline-block;
+    width: auto;
+    background: var(--prs-color-accent);
+    color: var(--prs-color-bg);
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+  }
+  /*
+   * Flow-safe position (T4.7b M4): «Вернуть в поток» removes data-locked + the
+   * inline box style, so the badge falls back into normal flow. inline-block +
+   * width:auto keeps it a pill instead of a full-width strip; the flow margins
+   * land it at its designed spot (508, 492) instead of on top of the heading.
+   * Margins apply ONLY while the badge is unlocked: setBox re-locks it
+   * (position:absolute), where left/top must stay exact — no margin offset.
+   */
+  .prs-slide[data-layout="free"] > .badge:not([data-locked="true"]) {
+    position: relative;
+    z-index: 1;
+    margin-left: 412px;
+    margin-top: 396px;
+  }
+</style>
+<aside class="notes">
+Show the three cards: notation, recurrences and data structures.
+Below them, the sequence diagram traces one comparison in binary search.
+Everything on this slide is positioned by hand with data-locked.
+</aside>
+</section>

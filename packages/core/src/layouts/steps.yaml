@@ -1,0 +1,45 @@
+id: steps
+name: Шаги с фрагментами
+purpose: Последовательные шаги, появляющиеся по одному
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: steps
+    required: true
+    kinds: [group, heading, text, list, code, image, table, diagram, quote]
+    multiple: true
+constraints:
+  fragmentPerStep: true
+template: |
+  <h2 data-slot="title" data-id="title">Заголовок слайда</h2>
+  <div data-slot="steps" data-id="step-1" data-fragment="1">
+    <h3>Шаг 1</h3>
+    <p>Описание первого шага</p>
+  </div>
+  <div data-slot="steps" data-id="step-2" data-fragment="2">
+    <h3>Шаг 2</h3>
+    <p>Описание второго шага</p>
+  </div>
+  <div data-slot="steps" data-id="step-3" data-fragment="3">
+    <h3>Шаг 3</h3>
+    <p>Описание третьего шага</p>
+  </div>
+example: |
+  <h2 data-slot="title" data-id="title">Поиск в ширину</h2>
+  <div data-slot="steps" data-id="step-1" data-fragment="1">
+    <h3>Шаг 1</h3>
+    <p>Помещаем стартовую вершину в очередь.</p>
+  </div>
+  <div data-slot="steps" data-id="step-2" data-fragment="2">
+    <h3>Шаг 2</h3>
+    <p>Извлекаем вершину и просматриваем её соседей.</p>
+  </div>
+  <div data-slot="steps" data-id="step-3" data-fragment="3">
+    <h3>Шаг 3</h3>
+    <p>Непосещённых соседей добавляем в очередь.</p>
+  </div>
+  <div data-slot="steps" data-id="step-4" data-fragment="4">
+    <h3>Шаг 4</h3>
+    <p>Повторяем, пока очередь не опустеет.</p>
+  </div>

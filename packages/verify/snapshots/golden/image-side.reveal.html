@@ -1,0 +1,19 @@
+<section class="prs-slide" data-id="choosing-a-sort" data-layout="image-side">
+<h2 data-slot="title" data-id="title">Choosing a sorting algorithm</h2>
+<img data-slot="image" data-id="image" src="../assets/decision-tree.svg" alt="Decision tree: stability first, then the in-place constraint, leading to merge, heap or quick sort">
+<div data-slot="text" data-id="text">
+  <h3>Two questions are enough</h3>
+  <p>Start with <strong>stability</strong>: equal keys must keep their relative order.</p>
+  <p>Then check whether the algorithm has to run <strong>in place</strong>.</p>
+  <p>Most interview problems are solved by this short decision tree.</p>
+  <ul>
+    <li data-id="t1">Merge sort when stability is required</li>
+    <li data-id="t2">Heap sort when memory is tight</li>
+    <li data-id="t3">Quick sort for the average case</li>
+  </ul>
+</div>
+<aside class="notes">
+Walk from the root question down to a leaf.
+Stability matters when equal keys must keep their original order; in-place matters when memory is tight.
+</aside>
+</section>

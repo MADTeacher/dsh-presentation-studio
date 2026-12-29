@@ -1,0 +1,28 @@
+id: image-side
+name: Картинка + текст
+purpose: Изображение и поясняющий текст рядом
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: image
+    required: true
+    kinds: [image]
+  - id: text
+    required: true
+    kinds: [heading, text, list, code, table, diagram, quote, group]
+constraints: {}
+template: |
+  <h2 data-slot="title" data-id="title">Заголовок слайда</h2>
+  <img data-slot="image" data-id="image" src="../assets/image.png" alt="Изображение">
+  <div data-slot="text" data-id="text">
+    <h3>Подзаголовок</h3>
+    <p>Поясняющий текст</p>
+  </div>
+example: |
+  <h2 data-slot="title" data-id="title">Дерево решений</h2>
+  <img data-slot="image" data-id="image" src="../assets/decision-tree.png" alt="Дерево решений">
+  <div data-slot="text" data-id="text">
+    <h3>Как это работает</h3>
+    <p>Корень задаёт первый вопрос, а листья содержат готовые ответы.</p>
+  </div>

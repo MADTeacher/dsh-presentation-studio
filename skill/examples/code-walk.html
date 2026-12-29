@@ -1,0 +1,16 @@
+<h2 data-slot="title" data-id="title">Бинарный поиск</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-ts">function bsearch(a: number[], x: number): number {
+  let lo = 0;
+  let hi = a.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (a[mid] === x) return mid;
+    if (a[mid] < x) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+}</code></pre>
+<ul data-slot="notes" data-id="notes">
+  <li data-id="n1">Инвариант: ответ лежит в [lo, hi]</li>
+  <li data-id="n2">Сложность O(log n)</li>
+</ul>

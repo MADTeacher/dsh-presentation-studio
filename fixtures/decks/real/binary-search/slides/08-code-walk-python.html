@@ -1,0 +1,25 @@
+---
+id: implementation-python
+layout: code-walk
+title: Реализация на Python
+notes: |
+  Показать, что алгоритм одинаков на любом языке, но в Python есть готовый bisect.
+  Пояснить: bisect_left возвращает точку вставки, поэтому нужна проверка a[i] == x.
+---
+<h2 data-slot="title" data-id="title">Реализация на Python</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-python">def binary_search(a: list[int], x: int) -&gt; int:
+    lo, hi = 0, len(a) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if a[mid] == x:
+            return mid
+        elif a[mid] &lt; x:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1</code></pre>
+<ul data-slot="notes" data-id="list-notes">
+  <li data-id="n1">В стандартной библиотеке: <code>from bisect import bisect_left</code></li>
+  <li data-id="n2">Шаблон с bisect_left: <code>i = bisect_left(a, x); found = i &lt; len(a) and a[i] == x</code></li>
+  <li data-id="n3">Целочисленное деление <code>//</code> само округляет вниз — floor не нужен</li>
+</ul>

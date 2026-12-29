@@ -1,0 +1,23 @@
+id: image-focus
+name: Картинка крупно
+purpose: Изображение занимает основную площадь слайда
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: image
+    required: true
+    kinds: [image]
+  - id: caption
+    required: false
+    kinds: [text, other]
+constraints:
+  minImageAreaPct: 60
+template: |
+  <h2 data-slot="title" data-id="title">Заголовок слайда</h2>
+  <img data-slot="image" data-id="image" src="../assets/image.png" alt="Изображение">
+  <p data-slot="caption" data-id="caption">Подпись к изображению</p>
+example: |
+  <h2 data-slot="title" data-id="title">Как выглядит поиск</h2>
+  <img data-slot="image" data-id="image" src="../assets/binary-search.png" alt="Схема бинарного поиска">
+  <p data-slot="caption" data-id="caption">Каждый шаг отбрасывает половину массива</p>

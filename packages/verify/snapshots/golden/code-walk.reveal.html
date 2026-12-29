@@ -1,0 +1,25 @@
+<section class="prs-slide" data-id="binary-search-code" data-layout="code-walk">
+<h2 data-slot="title" data-id="title">Binary search in TypeScript</h2>
+<pre data-id="code-main" data-slot="code" class="shiki github-light" style="background-color:#fff;color:#24292e"><code class="language-ts"><span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> binarySearch</span><span style="color:#24292E">(</span><span style="color:#E36209">a</span><span style="color:#D73A49">:</span><span style="color:#005CC5"> number</span><span style="color:#24292E">[], </span><span style="color:#E36209">x</span><span style="color:#D73A49">:</span><span style="color:#005CC5"> number</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> lo </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  let</span><span style="color:#24292E"> hi </span><span style="color:#D73A49">=</span><span style="color:#24292E"> a.</span><span style="color:#005CC5">length</span><span style="color:#D73A49"> -</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">  while</span><span style="color:#24292E"> (lo </span><span style="color:#D73A49">&#x3C;=</span><span style="color:#24292E"> hi) {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> mid</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> Math.</span><span style="color:#6F42C1">floor</span><span style="color:#24292E">((lo </span><span style="color:#D73A49">+</span><span style="color:#24292E"> hi) </span><span style="color:#D73A49">/</span><span style="color:#005CC5"> 2</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (a[mid] </span><span style="color:#D73A49">===</span><span style="color:#24292E"> x) </span><span style="color:#D73A49">return</span><span style="color:#24292E"> mid;</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (a[mid] </span><span style="color:#D73A49">&#x3C;</span><span style="color:#24292E"> x) lo </span><span style="color:#D73A49">=</span><span style="color:#24292E"> mid </span><span style="color:#D73A49">+</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">    else</span><span style="color:#24292E"> hi </span><span style="color:#D73A49">=</span><span style="color:#24292E"> mid </span><span style="color:#D73A49">-</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#D73A49"> -</span><span style="color:#005CC5">1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre>
+<ul data-slot="notes" data-id="notes">
+  <li data-id="n1">Invariant: the answer lies inside [lo, hi]</li>
+  <li data-id="n2">Each comparison discards half of the candidates</li>
+  <li data-id="n3">The loop stops when the interval becomes empty</li>
+</ul>
+<aside class="notes">
+Trace the loop on a short sorted array. The invariant is the key idea: the answer is always inside [lo, hi].
+Point out that each iteration halves the interval, which gives the logarithmic bound.
+</aside>
+</section>

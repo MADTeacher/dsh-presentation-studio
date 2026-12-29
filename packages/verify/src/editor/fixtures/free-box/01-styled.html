@@ -1,0 +1,13 @@
+---
+id: styled-free
+layout: free
+title: Styled free
+---
+<style>
+  .accent { color: var(--prs-color-accent); }
+  .note { font-weight: 600; }
+</style>
+<p data-id="plain" class="note" data-trace="keep">Plain note stays in flow.</p>
+<p data-id="styled" class="accent" style="color: #123456; opacity: 0.8">Styled note</p>
+<p data-id="locked-styled" data-locked="true" style="color: #123456; opacity: 0.8; left: 120px; top: 240px; width: 640px; height: 360px">Locked styled note</p>
+<p data-id="locked-bare" data-locked="true" style="left: 40px; top: 500px; width: 300px; height: 60px">Locked bare note</p>

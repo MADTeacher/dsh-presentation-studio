@@ -1,0 +1,100 @@
+{
+  "name": "@madteacher/dsh-presentation-studio",
+  "version": "0.1.0",
+  "description": "Presentation Studio — плагин подготовки, редактирования и экспорта HTML/PDF-презентаций для DeepSeek Harness.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "presentation",
+    "slides",
+    "reveal.js"
+  ],
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MADTeacher/dsh-presentation-studio.git"
+  },
+  "homepage": "https://github.com/MADTeacher/dsh-presentation-studio#readme",
+  "bugs": {
+    "url": "https://github.com/MADTeacher/dsh-presentation-studio/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./dist/client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./host": "./src/host/index.ts",
+    "./tools": "./src/host/tools/index.ts",
+    "./bridge": "./src/host/bridge/index.ts"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cordis.patch.yml",
+    "dist/client.js",
+    "dist/host",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "scripts",
+    "src",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:client": "node scripts/build-client.mjs",
+    "build:host": "node scripts/build-host.mjs",
+    "setup:browser": "node scripts/setup-browser.mjs"
+  },
+  "engines": { "dsh": "^0.4.0-rc.1" },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource/jetbrains-mono": "6.0.0",
+    "@mozilla/readability": "0.6.0",
+    "katex": "0.19.2",
+    "mermaid": "13.0.0",
+    "parse5": "8.1.1",
+    "playwright": "1.66.1",
+    "reveal.js": "6.0.2",
+    "shiki": "4.8.2",
+    "unpdf": "3.1.0",
+    "word-extractor": "1.0.4",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-css": "6.3.1",
+    "@codemirror/lang-html": "6.4.12",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/search": "6.7.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@lezer/highlight": "1.2.5",
+    "@prs/core": "workspace:*",
+    "@prs/runtime": "workspace:*",
+    "esbuild": "0.28.2"
+  }
+}

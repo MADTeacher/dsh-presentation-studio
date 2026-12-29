@@ -1,0 +1,22 @@
+---
+id: code-walk-3
+layout: code-walk
+title: "Линейное пробирование: вставка"
+notes: |2-
+  Это вставка в таблицу с линейным пробированием. В классе два массива длины m: keys и vals; пустая ячейка обозначена None. Стартуем с i = bucket_index(key, m). Пока ячейка занята: если в ней тот же ключ — обновляем значение и выходим (дубликатов не будет); иначе сдвигаемся на единицу по кругу: i = (i + 1) mod m. Как только встретили None — записываем пару. Поиск get устроен так же: идём, пока не совпал ключ или не встретили None. Важное отличие от цепочек: пустая ячейка — сигнал «ключа нет», поэтому удалять ключ простым присваиванием None нельзя. Ещё обратите внимание: если таблица заполнена целиком, цикл while не закончится — поэтому load factor обязан быть меньше единицы, и перед вставкой при необходимости делают ресайз.
+---
+<h2 data-slot="title" data-id="title">Линейное пробирование: вставка</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-python">def put(self, key, value):
+    i = bucket_index(key, self.m)
+    while self.keys[i] is not None:
+        if self.keys[i] == key:
+            self.vals[i] = value   # обновляем
+            return
+        i = (i + 1) % self.m       # шаг вправо
+    self.keys[i], self.vals[i] = key, value</code></pre>
+<ul data-slot="notes" data-id="notes">
+  <li data-id="n1">Массивы <code>keys</code> и <code>vals</code> длины <code>self.m</code>; пустая ячейка — <code>None</code>.</li>
+  <li data-id="n2">Занято — шаг $+1$ по кругу: $(i + 1) \bmod m$.</li>
+  <li data-id="n3">Тот же ключ — обновляем; первая свободная ячейка — пишем пару.</li>
+  <li data-id="n4"><code>get</code> идёт тем же путём и останавливается на <code>None</code>.</li>
+</ul>

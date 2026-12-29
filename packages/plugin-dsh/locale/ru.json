@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Presentation Studio",
+    "description": "Presentation Studio превращает папку с исходниками в живую деку слайдов внутри DSH: канва, редактор кода, история и варианты на git, экспорт в HTML/PDF и 18 инструментов агента. Откройте «Презентации» в сайдбаре DSH. Нужны Chromium (setup-browser для плагина) и git в PATH; подробности — на странице плагина.",
+    "detail": "docs/DETAIL.ru.md"
+  }
+}

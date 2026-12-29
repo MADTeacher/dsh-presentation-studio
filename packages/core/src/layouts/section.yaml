@@ -1,0 +1,17 @@
+id: section
+name: Раздел
+purpose: Номер и название раздела
+slots:
+  - id: number
+    required: true
+    kinds: [text, heading]
+  - id: title
+    required: true
+    kinds: [heading]
+constraints: {}
+template: |
+  <p data-slot="number" data-id="number">01</p>
+  <h2 data-slot="title" data-id="title">Название раздела</h2>
+example: |
+  <p data-slot="number" data-id="number">01</p>
+  <h2 data-slot="title" data-id="title">Основы</h2>

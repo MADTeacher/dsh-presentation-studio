@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amortized Analysis of Dynamic Arrays</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">The Algorithms Notebook</a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/topics">Topics</a>
+      <a href="/about">About</a>
+      <span class="nav-sentinel">NAV_SENTINEL_LINK</span>
+    </nav>
+  </header>
+
+  <script>
+    window.__pwned = 1;
+    try { fetch('/exfil'); } catch (error) {}
+    document.addEventListener('DOMContentLoaded', function () {
+      var lead = document.getElementById('article-lead');
+      if (lead) lead.textContent = 'PWNED_BY_SCRIPT';
+    });
+  </script>
+
+  <main>
+    <article>
+      <header>
+        <h1>Amortized Analysis of Dynamic Arrays</h1>
+        <p class="byline">A short lecture note for students of algorithms.</p>
+      </header>
+      <p id="article-lead">A dynamic array keeps a contiguous buffer whose capacity grows when the buffer becomes full. Appending an element usually writes a single slot, but from time to time the structure must allocate a larger block and copy every stored element into it.</p>
+      <p>The cost of that occasional copy is what makes the analysis interesting. If the capacity grew by one, every append would copy the whole array and n appends would take quadratic time. Doubling the capacity instead makes copies geometrically rare: after a resize to capacity c, the next resize happens only after c more appends.</p>
+      <p>Adding up the copied elements over n appends gives the geometric series one plus two plus four and so on up to the largest power of two not exceeding n. That sum is smaller than two n, so the total copying work is linear and the amortized cost of one append is constant.</p>
+      <h2>Why the Aggregate Method Is Not the Whole Story</h2>
+      <p>The aggregate bound describes a long sequence of operations; it does not promise that every individual append is cheap. The append that triggers a resize still performs linear work. Amortized analysis spreads that one expensive operation over the many cheap operations that preceded it.</p>
+      <p>Two other techniques reach the same conclusion. The potential method charges a small extra cost to each cheap append and releases the accumulated credit at a resize. The banker method keeps an explicit savings account and pays for the next copy from it. Both are useful tools for analysing other data structures such as hash tables and union find.</p>
+      <p>In practice engineers choose a growth factor between one and a half and two. A smaller factor wastes less memory but copies more often; a larger factor copies less often but leaves more slack. The right trade-off depends on the workload and on how expensive allocation is on the target platform.</p>
+      <ul>
+        <li>Append at the end: amortized constant time.</li>
+        <li>Index access: constant time.</li>
+        <li>Insert in the middle: linear time because elements shift.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <p>Copyright The Algorithms Notebook. Footer sentinel: FOOTER_SENTINEL_LINK.</p>
+  </footer>
+</body>
+</html>

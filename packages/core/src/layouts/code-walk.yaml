@@ -1,0 +1,44 @@
+id: code-walk
+name: Код + пояснение
+purpose: Фрагмент кода и поясняющие пункты
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: code
+    required: true
+    kinds: [code]
+  - id: notes
+    required: true
+    kinds: [list, text, group]
+constraints:
+  # T1.5c: измеренная ёмкость слота code в Chromium — 18 строк
+  # (floor((785.59 − 2×1 − 2×24) / 39) = 18); 19-я строка уже скроллится.
+  maxLines: 18
+template: |
+  <h2 data-slot="title" data-id="title">Заголовок слайда</h2>
+  <pre data-slot="code" data-id="code-main"><code class="language-ts">// ваш код здесь
+  function example(): void {
+    // ...
+  }</code></pre>
+  <ul data-slot="notes" data-id="notes">
+    <li data-id="n1">Пояснение к коду</li>
+    <li data-id="n2">Второе пояснение</li>
+  </ul>
+example: |
+  <h2 data-slot="title" data-id="title">Бинарный поиск</h2>
+  <pre data-slot="code" data-id="code-main"><code class="language-ts">function bsearch(a: number[], x: number): number {
+    let lo = 0;
+    let hi = a.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (a[mid] === x) return mid;
+      if (a[mid] < x) lo = mid + 1;
+      else hi = mid - 1;
+    }
+    return -1;
+  }</code></pre>
+  <ul data-slot="notes" data-id="notes">
+    <li data-id="n1">Инвариант: ответ лежит в [lo, hi]</li>
+    <li data-id="n2">Сложность O(log n)</li>
+  </ul>

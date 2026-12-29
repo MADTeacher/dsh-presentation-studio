@@ -1,0 +1,29 @@
+---
+id: interval-views
+layout: two-col
+title: "Открытый vs полуоткрытый интервал"
+notes: |
+  Бонусный слайд после итогов: ещё один взгляд на границы — открытый интервал (lo, hi).
+  Слева кандидаты лежат строго между «часовыми» lo = -1 и hi = n, поэтому сдвиги идут без ±1: lo = mid или hi = mid.
+  Справа тот же lower_bound записан на полуинтервале [lo, hi): lo — кандидат, hi — «за концом».
+  Спросить: почему цикл идёт, пока hi - lo > 1, и что вернуть — hi.
+---
+<h2 data-slot="title" data-id="title">Открытый vs полуоткрытый интервал</h2>
+<div data-slot="left" data-id="left">
+  <h3>Открытый (lo, hi)</h3>
+  <ul>
+    <li data-id="left-1">Границы вне массива: <code>lo&nbsp;=&nbsp;-1</code>, <code>hi&nbsp;=&nbsp;n</code></li>
+    <li data-id="left-2">Цикл: <code>hi&nbsp;-&nbsp;lo&nbsp;&gt;&nbsp;1</code>, <code>mid&nbsp;=&nbsp;floor((lo&nbsp;+&nbsp;hi)&nbsp;/&nbsp;2)</code></li>
+    <li data-id="left-3">Сдвиги без ±1: <code>lo&nbsp;=&nbsp;mid</code> при <code>a[mid]&nbsp;&lt;&nbsp;x</code>, иначе <code>hi&nbsp;=&nbsp;mid</code></li>
+    <li data-id="left-4">В конце <code>hi&nbsp;-&nbsp;lo&nbsp;=&nbsp;1</code>; ответ — <code>hi</code>, первый индекс с <code>a[hi]&nbsp;≥&nbsp;x</code></li>
+  </ul>
+</div>
+<div data-slot="right" data-id="right">
+  <h3>Полуоткрытый [lo, hi)</h3>
+  <ul>
+    <li data-id="right-1">Кандидаты: <code>lo&nbsp;=&nbsp;0</code>, <code>hi&nbsp;=&nbsp;n</code> — «за концом»</li>
+    <li data-id="right-2">Цикл: <code>lo&nbsp;&lt;&nbsp;hi</code>, <code>mid&nbsp;=&nbsp;floor((lo&nbsp;+&nbsp;hi)&nbsp;/&nbsp;2)</code></li>
+    <li data-id="right-3">Сдвиги: <code>lo&nbsp;=&nbsp;mid&nbsp;+&nbsp;1</code> при <code>a[mid]&nbsp;&lt;&nbsp;x</code>, иначе <code>hi&nbsp;=&nbsp;mid</code></li>
+    <li data-id="right-4">В конце <code>lo&nbsp;==&nbsp;hi</code>; ответ — <code>lo</code>, первый индекс с <code>a[lo]&nbsp;≥&nbsp;x</code></li>
+  </ul>
+</div>

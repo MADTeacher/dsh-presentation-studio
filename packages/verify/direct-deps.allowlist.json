@@ -1,0 +1,170 @@
+[
+  {
+    "name": "reveal.js",
+    "version": "6.0.2",
+    "license": "MIT",
+    "packages": ["runtime", "plugin-dsh"]
+  },
+  {
+    "name": "katex",
+    "version": "0.19.2",
+    "license": "MIT",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "shiki",
+    "version": "4.8.2",
+    "license": "MIT",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "parse5",
+    "version": "8.1.1",
+    "license": "MIT",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "yaml",
+    "version": "2.9.1",
+    "license": "ISC",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "mermaid",
+    "version": "13.0.0",
+    "license": "MIT",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "word-extractor",
+    "version": "1.0.4",
+    "license": "MIT",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "unpdf",
+    "version": "3.1.0",
+    "license": "MIT",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "@mozilla/readability",
+    "version": "0.6.0",
+    "license": "Apache-2.0",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/state",
+    "version": "6.7.6",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/view",
+    "version": "6.44.5",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/language",
+    "version": "6.13.1",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/commands",
+    "version": "6.11.2",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/search",
+    "version": "6.7.3",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/lang-html",
+    "version": "6.4.12",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/lang-css",
+    "version": "6.3.1",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@codemirror/lang-javascript",
+    "version": "6.2.5",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "@lezer/highlight",
+    "version": "1.2.5",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "esbuild",
+    "version": "0.28.2",
+    "license": "MIT",
+    "packages": ["plugin-dsh"]
+  },
+  {
+    "name": "playwright",
+    "version": "1.66.1",
+    "license": "Apache-2.0",
+    "packages": ["core", "plugin-dsh", "verify"]
+  },
+  {
+    "name": "typescript",
+    "version": "6.0.3",
+    "license": "Apache-2.0",
+    "packages": ["root", "cli", "core", "plugin-dsh", "runtime", "verify"]
+  },
+  {
+    "name": "@types/node",
+    "version": "26.6.12",
+    "license": "MIT",
+    "packages": ["root", "cli", "core", "plugin-dsh", "runtime", "verify"]
+  },
+  {
+    "name": "eslint",
+    "version": "10.17.0",
+    "license": "MIT",
+    "packages": ["root", "cli", "core", "plugin-dsh", "runtime", "verify"]
+  },
+  {
+    "name": "typescript-eslint",
+    "version": "8.77.0",
+    "license": "MIT",
+    "packages": ["root", "cli", "core", "plugin-dsh", "runtime", "verify"]
+  },
+  {
+    "name": "vitest",
+    "version": "5.1.2",
+    "license": "MIT",
+    "packages": ["root", "verify"]
+  },
+  {
+    "name": "@playwright/test",
+    "version": "1.66.1",
+    "license": "Apache-2.0",
+    "packages": ["root", "verify"]
+  },
+  {
+    "name": "@fontsource-variable/inter",
+    "version": "6.0.0",
+    "license": "OFL-1.1",
+    "packages": ["core", "plugin-dsh"]
+  },
+  {
+    "name": "@fontsource/jetbrains-mono",
+    "version": "6.0.0",
+    "license": "OFL-1.1",
+    "packages": ["core", "plugin-dsh"]
+  }
+]

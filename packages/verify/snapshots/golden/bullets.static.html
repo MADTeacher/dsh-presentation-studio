@@ -1,0 +1,745 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Why algorithms matter</title>
+<style id="prs-fonts">
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:block;src:url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:block;src:url("../assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:block;src:url("../assets/fonts/inter-cyrillic-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:block;src:url("../assets/fonts/inter-cyrillic-ext-wght-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/jetbrains-mono-cyrillic-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:block;src:url("../assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:block;src:url("../assets/fonts/jetbrains-mono-cyrillic-700-normal.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_AMS";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_AMS-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Caligraphic";font-style:normal;font-weight:700;font-display:block;src:url("../assets/fonts/KaTeX_Caligraphic-Bold.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Caligraphic";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Caligraphic-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Fraktur";font-style:normal;font-weight:700;font-display:block;src:url("../assets/fonts/KaTeX_Fraktur-Bold.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Fraktur";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Fraktur-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Main";font-style:normal;font-weight:700;font-display:block;src:url("../assets/fonts/KaTeX_Main-Bold.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Main";font-style:italic;font-weight:700;font-display:block;src:url("../assets/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Main";font-style:italic;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Main-Italic.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Main";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Main-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Math";font-style:italic;font-weight:700;font-display:block;src:url("../assets/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Math";font-style:italic;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Math-Italic.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;font-display:block;src:url("../assets/fonts/KaTeX_SansSerif-Bold.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_SansSerif-Italic.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_SansSerif-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Script";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Script-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Size1";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Size1-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Size2";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Size2-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Size3";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Size3-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Size4";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Size4-Regular.woff2") format("woff2")}
+@font-face{font-family:"KaTeX_Typewriter";font-style:normal;font-weight:400;font-display:block;src:url("../assets/fonts/KaTeX_Typewriter-Regular.woff2") format("woff2")}
+</style>
+<style id="prs-tokens">
+/*
+ * Базовый бандл темы `default` — 38 токенов ADR-06 на `.prs-slide`: корень слайда
+ * в статичном рендере; в экспорте `assets/theme.css` объявляет токены на
+ * `:root, .reveal, .prs-slide` (EXPORT_TOKEN_SELECTOR; ADR-06 §4: `.reveal, .prs-slide`)
+ * — они доступны секциям по наследованию и странице; `:root` из `tokens.css` деки
+ * нормализуется в `.prs-slide` при рендере.
+ * Единственный файл, где встречаются литеральные значения: base.css и layouts.css
+ * написаны только на `var(--prs-*)` (проверяется тестом).
+ * `--prs-code-theme` и `--prs-mermaid-theme` — не CSS-значения: их читает компилятор.
+ */
+.prs-slide {
+  /* Шрифты */
+  --prs-font-text: "Inter", "Segoe UI", system-ui, sans-serif;
+  --prs-font-heading: var(--prs-font-text);
+  --prs-font-code: "JetBrains Mono", Consolas, monospace;
+  --prs-font-math: KaTeX_Main, "Times New Roman", serif;
+
+  /* Размеры (px на холсте 1920×1080) */
+  --prs-size-h1: 72px;
+  --prs-size-h2: 56px;
+  --prs-size-h3: 40px;
+  --prs-size-body: 32px;
+  --prs-size-small: 24px;
+  /* T3.7: подписи под схемами/таблицами и атрибуция цитаты — 28px (18.7px
+     в PNG 1280×720): --prs-size-small (24px → 16px) для проектора мал. */
+  --prs-size-caption: 28px;
+  --prs-size-code: 26px;
+  --prs-size-table: 28px;
+  --prs-line-height: 1.4;
+  --prs-line-height-code: 1.5;
+  --prs-weight-heading: 700;
+
+  /* Цвета */
+  --prs-color-bg: #ffffff;
+  --prs-color-fg: #1f2328;
+  --prs-color-muted: #59636e;
+  --prs-color-accent: #2563eb;
+  --prs-color-border: #d1d9e0;
+  --prs-color-code-bg: #f6f8fa;
+  --prs-color-table-header-bg: #eef1f4;
+  --prs-color-quote-border: var(--prs-color-accent);
+
+  /* Отступы (px) */
+  --prs-space-slide: 96px;
+  --prs-space-title: 24px;
+  --prs-space-element: 24px;
+  --prs-space-column: 64px;
+
+  /* Код */
+  --prs-code-radius: 12px;
+  --prs-code-padding: 24px;
+  --prs-code-theme: github-light;
+
+  /* Таблицы */
+  --prs-table-border-width: 1px;
+  --prs-table-cell-pad-x: 20px;
+  --prs-table-cell-pad-y: 12px;
+
+  /* Формулы */
+  --prs-math-scale-inline: 1;
+  --prs-math-color: var(--prs-color-fg);
+
+  /* Диаграммы */
+  --prs-mermaid-theme: base;
+
+  /* Холст (в v1 не переопределяется) */
+  --prs-canvas-width: 1920px;
+  --prs-canvas-height: 1080px;
+}
+</style>
+<style id="prs-base">
+/*
+ * base.css — базовые стили слайда (ADR-06 §2). Только `var(--prs-*)`: литеральные
+ * цвета и px запрещены тестом; исключены лишь `1920px/1080px` холста у `.prs-slide`
+ * и `0`. Слоты раскладок — в layouts.css.
+ */
+.prs-slide {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  padding: var(--prs-space-slide);
+  background: var(--prs-color-bg);
+  color: var(--prs-color-fg);
+  font-family: var(--prs-font-text);
+  font-size: var(--prs-size-body);
+  line-height: var(--prs-line-height);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+.prs-slide *,
+.prs-slide *::before,
+.prs-slide *::after {
+  box-sizing: inherit;
+}
+
+/* Ручная позиция (ADR-04): инлайн `left/top/width/height` в px холста. */
+.prs-slide [data-locked="true"] {
+  position: absolute;
+}
+
+/* Заголовки */
+.prs-slide h1,
+.prs-slide h2,
+.prs-slide h3,
+.prs-slide h4,
+.prs-slide h5,
+.prs-slide h6 {
+  font-family: var(--prs-font-heading);
+  font-weight: var(--prs-weight-heading);
+  line-height: var(--prs-line-height);
+  margin: 0 0 var(--prs-space-title) 0;
+}
+.prs-slide h1 { font-size: var(--prs-size-h1); }
+.prs-slide h2 { font-size: var(--prs-size-h2); }
+.prs-slide h3 { font-size: var(--prs-size-h3); }
+.prs-slide h4,
+.prs-slide h5,
+.prs-slide h6 { font-size: var(--prs-size-body); }
+
+/* Текст */
+.prs-slide p {
+  margin: 0 0 var(--prs-space-element) 0;
+}
+.prs-slide p:last-child {
+  margin-bottom: 0;
+}
+.prs-slide strong,
+.prs-slide b {
+  font-weight: var(--prs-weight-heading);
+}
+.prs-slide em,
+.prs-slide i {
+  font-style: italic;
+}
+.prs-slide small {
+  font-size: var(--prs-size-small);
+}
+.prs-slide mark {
+  background: var(--prs-color-table-header-bg);
+  color: var(--prs-color-fg);
+}
+.prs-slide hr {
+  border: 0;
+  border-top: var(--prs-table-border-width) solid var(--prs-color-border);
+  margin: var(--prs-space-element) 0;
+}
+.prs-slide a {
+  color: var(--prs-color-accent);
+  text-decoration: underline;
+}
+
+/* Списки */
+.prs-slide ul,
+.prs-slide ol {
+  margin: 0;
+  padding-left: calc(var(--prs-size-body) * 2);
+}
+.prs-slide li {
+  margin: 0 0 var(--prs-space-element) 0;
+}
+.prs-slide li:last-child {
+  margin-bottom: 0;
+}
+.prs-slide li::marker {
+  color: var(--prs-color-accent);
+}
+
+/* Строчный код (T3.7): 0.9em от окружающего текста (28.8px в body, 25.2px в
+   таблице, 0.9em заголовка) вместо фиксированных 26px (0.81em body / 0.46em
+   h2). Горизонтальные отступы симметричны и уменьшены с 8px до 4px — перед
+   запятой/точкой после <code> больше нет лишнего «зазора»; vertical-align:
+   baseline, как у обычного текста. line-height: 1.2 + padding 3px 4px не
+   раздувают строку: без line-height < 1.4 и с прежними 4px сверху/снизу
+   строчный код поднимал line box на 1px (scrollHeight 46 > clientHeight 45
+   у li/p с <code> → L002); проверено Chromium на real/basic/cyrillic. */
+.prs-slide code,
+.prs-slide kbd {
+  font-family: var(--prs-font-code);
+  font-size: 0.9em;
+  line-height: 1.2;
+  background: var(--prs-color-code-bg);
+  border-radius: calc(var(--prs-code-radius) / 2);
+  padding: calc(var(--prs-code-padding) / 8) calc(var(--prs-code-padding) / 6);
+  vertical-align: baseline;
+}
+.prs-slide pre code,
+.prs-slide pre kbd {
+  font-size: inherit;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Блоки кода (Shiki добавляет `pre.shiki` с инлайн-цветами темы) */
+.prs-slide pre {
+  margin: 0;
+  font-family: var(--prs-font-code);
+  font-size: var(--prs-size-code);
+  line-height: var(--prs-line-height-code);
+  background: var(--prs-color-code-bg);
+  border: var(--prs-table-border-width) solid var(--prs-color-border);
+  border-radius: var(--prs-code-radius);
+  padding: var(--prs-code-padding);
+  overflow: auto;
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* Таблицы */
+.prs-slide table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--prs-size-table);
+}
+.prs-slide th,
+.prs-slide td {
+  border: var(--prs-table-border-width) solid var(--prs-color-border);
+  padding: var(--prs-table-cell-pad-y) var(--prs-table-cell-pad-x);
+  text-align: left;
+  /* T3.7: текст по центру ячейки; строки таблицы — по контенту (layouts.css:
+     height: auto у table), а не 95–165px растяжения на высоту слота.
+     Числовые колонки вправо не выравниваем: в каталоге/разметке нет признака
+     «числовая колонка», а text-align по содержимому давал бы ложные срабатывания. */
+  vertical-align: middle;
+}
+.prs-slide th {
+  background: var(--prs-color-table-header-bg);
+  font-weight: var(--prs-weight-heading);
+}
+
+/* Цитаты */
+.prs-slide blockquote {
+  margin: 0;
+  padding: 0 0 0 calc(var(--prs-space-element) * 2);
+  border-left: calc(var(--prs-table-border-width) * 4) solid var(--prs-color-quote-border);
+  font-style: normal;
+}
+
+/* Изображения */
+.prs-slide img {
+  display: block;
+  max-width: 100%;
+}
+.prs-slide figure {
+  margin: 0;
+}
+.prs-slide figcaption {
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+  margin-top: var(--prs-space-element);
+}
+
+/* Схемы Mermaid: SVG инлайн, растянут по обёртке */
+.prs-slide .prs-diagram {
+  margin: 0;
+}
+.prs-slide .prs-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none !important;
+}
+
+/*
+ * Формулы KaTeX (CSS самой библиотеки подключается рендером). m8: шрифт и
+ * масштаб inline-формулы — из токенов; селектор с `.prs-slide` специфичнее
+ * `.katex`/`.katex-display > .katex` из katex.min.css, поэтому токены
+ * перекрывают `font: … 1.21em KaTeX_Main` библиотеки независимо от порядка слоёв.
+ * T3.7: базовый размер — относительно окружающего текста (100% ×
+ * --prs-math-scale-inline): в p/li 32px, в td 28px, в caption 28px, а не
+ * всегда 32px. В заголовках формула равна кеглю и цвету заголовка (ниже):
+ * h2 56px, а не 32px; --prs-math-scale-inline на заголовки не влияет.
+ */
+.prs-slide .katex,
+.prs-slide .katex-display > .katex {
+  color: var(--prs-math-color);
+  font-family: var(--prs-font-math);
+  font-size: calc(100% * var(--prs-math-scale-inline));
+}
+.prs-slide h1 .katex,
+.prs-slide h2 .katex,
+.prs-slide h3 .katex,
+.prs-slide h4 .katex,
+.prs-slide h5 .katex,
+.prs-slide h6 .katex,
+.prs-slide h1 .katex-display > .katex,
+.prs-slide h2 .katex-display > .katex,
+.prs-slide h3 .katex-display > .katex,
+.prs-slide h4 .katex-display > .katex,
+.prs-slide h5 .katex-display > .katex,
+.prs-slide h6 .katex-display > .katex {
+  font-size: inherit;
+  color: inherit;
+}
+.prs-slide .katex-display {
+  margin: var(--prs-space-element) 0;
+}
+</style>
+<style id="prs-layouts">
+/*
+ * layouts.css — раскладки каталога v1 (SPEC §5) по `data-layout` / `data-slot`.
+ * Слот — прямоугольник в px холста 1920×1080; элемент верхнего уровня с `data-slot`
+ * позиционируется абсолютно внутри него, reveal только масштабирует. DOM-обёртки
+ * для слотов не создаются. Только `var(--prs-*)` (ADR-06).
+ *
+ * Геометрия (все выражения — через токены), T1.3b (M3):
+ *   S  = поле слайда                 --prs-space-slide
+ *   T  = высота строки заголовка     --prs-size-h2 × --prs-line-height
+ *   B  = верх тела                   S + T + --prs-space-title
+ *   H  = высота тела                 canvas-height − 2S − T − --prs-space-title
+ *                                     (тело заканчивается за S до нижнего края)
+ *   W  = ширина контента             canvas-width − 2S
+ *   C  = ширина колонки              (W − --prs-space-column) / 2
+ *   G  = зазор между телом и подписью/«дальше»  --prs-space-element
+ *
+ * Нижние элементы caption в image-focus/diagram/table занимают собственную полосу у
+ * нижнего поля S: тело укорачивается на G + высоту строки caption
+ * (T3.7: --prs-size-caption × --prs-line-height = 28 × 1.4 = 39.2px).
+ * Потоковые раскладки без абсолютного наложения: `steps` — grid-строки шагов;
+ * `summary` (T1.5c п.14) — flex-колонка body: `points` растягивается, `next`
+ * прижат к низу и занимает полосу своей фактической высоты; `quote` (T1.5c) —
+ * flex-колонка `text` → `author` (T3.7: автор идёт сразу за текстом с зазором
+ * G, а не прижат к нижнему краю). `two-col` (T3.7): заголовок колонки h3
+ * резервирует две строки — контент колонок стартует на одной высоте.
+ */
+
+/* Элемент слота: абсолютная позиция, без внешних отступов; переполнение видно lint (scrollWidth). */
+.prs-slide:not([data-layout="free"]) > [data-slot] {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Заголовок слайда — общий для всех раскладок, кроме `title` и `section`. */
+.prs-slide[data-layout] > [data-slot="title"] {
+  left: var(--prs-space-slide);
+  top: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  /* T1.5c K3: одна строка — минимум line-height, но height: auto, чтобы inline
+     <code>/KaTeX в h2 не обрезались (раньше фиксированная высота давала L002).
+     T3.7: заголовок с инлайн-формулой получает всю ширину холста (96…1920),
+     чтобы формула в кегль заголовка (h2 56px) не переносила строку: 24
+     load-factor при 56px KaTeX занимает 1779px > 1728px (две строки → L003
+     с таблицей). Обычные заголовки сохраняют W = 1728; текст формулы в 24
+     заканчивается на 1874.6px, т.е. внутри холста, L001/L013 чисты. */
+  min-height: calc(var(--prs-size-h2) * var(--prs-line-height));
+  height: auto;
+  font-size: var(--prs-size-h2);
+  line-height: calc(var(--prs-size-h2) * var(--prs-line-height));
+}
+.prs-slide[data-layout]:not([data-layout="title"]):not([data-layout="section"]) > [data-slot="title"]:has(.katex) {
+  width: calc(var(--prs-canvas-width) - var(--prs-space-slide));
+}
+
+/* Тело: верх/ширина/высота, общие для большинства раскладок (с нижним полем S). */
+.prs-slide[data-layout] > [data-slot="bullets"],
+.prs-slide[data-layout] > [data-slot="points"],
+.prs-slide[data-layout] > [data-slot="table"],
+.prs-slide[data-layout] > [data-slot="diagram"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+
+/* Две колонки: left/right */
+.prs-slide[data-layout] > [data-slot="left"],
+.prs-slide[data-layout] > [data-slot="code"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(
+    (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+.prs-slide[data-layout] > [data-slot="right"],
+.prs-slide[data-layout] > [data-slot="notes"],
+.prs-slide[data-layout] > [data-slot="text"] {
+  left: calc(
+    var(--prs-space-slide) + var(--prs-space-column) +
+      (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(
+    (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+
+/* --- title: титул --- */
+.prs-slide[data-layout="title"] > [data-slot="title"] {
+  left: 0;
+  top: calc(
+    var(--prs-canvas-height) * 0.5 - var(--prs-size-h1) * var(--prs-line-height) * 2.5
+  );
+  width: 100%;
+  height: auto;
+  text-align: center;
+  font-size: var(--prs-size-h1);
+  line-height: calc(var(--prs-size-h1) * var(--prs-line-height));
+}
+.prs-slide[data-layout="title"] > [data-slot="subtitle"] {
+  left: 0;
+  top: calc(var(--prs-canvas-height) * 0.5 + var(--prs-space-element));
+  width: 100%;
+  height: auto;
+  text-align: center;
+  font-size: var(--prs-size-h3);
+  color: var(--prs-color-muted);
+}
+.prs-slide[data-layout="title"] > [data-slot="meta"] {
+  left: 0;
+  bottom: var(--prs-space-slide);
+  width: 100%;
+  height: auto;
+  text-align: center;
+  font-size: var(--prs-size-small);
+  color: var(--prs-color-muted);
+}
+
+/* --- section: раздел --- */
+.prs-slide[data-layout="section"] > [data-slot="number"] {
+  left: var(--prs-space-slide);
+  top: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-h3);
+  color: var(--prs-color-accent);
+}
+.prs-slide[data-layout="section"] > [data-slot="title"] {
+  left: var(--prs-space-slide);
+  top: calc(
+    var(--prs-space-slide) + var(--prs-size-h3) * var(--prs-line-height) + var(--prs-space-element)
+  );
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-h1);
+  line-height: calc(var(--prs-size-h1) * var(--prs-line-height));
+}
+
+/* --- bullets / summary: списки --- */
+.prs-slide[data-layout="bullets"] > [data-slot="bullets"],
+.prs-slide[data-layout="summary"] > [data-slot="points"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* --- code-walk / code-full: код --- */
+/* T3.7: карточка <pre> (он же слот code) — по высоте контента: фон и рамка
+   заканчиваются сразу за последней строкой + padding, а не тянутся на 785.59px
+   слота (раньше 7-строчный листинг давал 465px пустоты в рамке). Область
+   слота/ёмкость не меняются: top 198.39, ширина 832/1728, нижняя граница тела
+   984 (785.59px); maxLines в YAML по-прежнему измеренный floor:
+   code-walk 26px/39 → 18 строк (752px), code-full 24px/36 → 20 строк (770px).
+   Переполнение >maxLines ловит L011; 19/21-строчная карточка выходит за 984,
+   но остаётся в холсте (L013 не дублирует). */
+.prs-slide[data-layout="code-walk"] > [data-slot="code"],
+.prs-slide[data-layout="code-full"] > [data-slot="code"] {
+  height: auto;
+}
+.prs-slide[data-layout="code-full"] > [data-slot="code"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  /* height: auto (T3.7) — см. общий блок code-walk / code-full выше. */
+}
+/* T1.5c: code-full — «полный код» длинных листингов: шрифт --prs-size-small (24px),
+   line-height остаётся --prs-line-height-code (1.5 → строка 36px). Ёмкость области
+   слота (785.59 − 2×1 − 2×24 = 735.59; /36 = 20.43) → maxLines 20 (измерено в Chromium;
+   code-walk с 26px остаётся 18). T3.7: карточка auto-height (20 строк = 770px;
+   21-я выходит за 984 → L011, как и раньше), сама область до 984 не меняется. */
+.prs-slide[data-layout="code-full"] > [data-slot="code"],
+.prs-slide[data-layout="code-full"] > [data-slot="code"] pre,
+.prs-slide[data-layout="code-full"] > [data-slot="code"] code {
+  font-size: var(--prs-size-small);
+}
+
+/* --- image-focus: картинка крупно + подпись в собственной нижней полосе --- */
+.prs-slide[data-layout="image-focus"] > [data-slot="image"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title) - var(--prs-space-element) - var(--prs-size-caption) * var(--prs-line-height)
+  );
+}
+.prs-slide[data-layout="image-focus"] > [data-slot="caption"] {
+  left: var(--prs-space-slide);
+  bottom: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+/* T1.5c: object-fit: contain — и на сам шаблонный img[data-slot="image"] (раньше
+   только на потомка, поэтому fill растягивал 16:9 до 832×786), и на вложенные
+   img / figure > img. Собственные width/height слота не переопределяются. */
+.prs-slide[data-layout="image-focus"] > [data-slot="image"],
+.prs-slide[data-layout="image-side"] > [data-slot="image"] {
+  object-fit: contain;
+}
+.prs-slide[data-layout="image-focus"] > [data-slot="image"] img,
+.prs-slide[data-layout="image-side"] > [data-slot="image"] img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.prs-slide figure > img {
+  object-fit: contain;
+}
+
+/* --- image-side: картинка слева, текст справа (left = image) --- */
+.prs-slide[data-layout="image-side"] > [data-slot="image"] {
+  left: var(--prs-space-slide);
+  top: calc(var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title));
+  width: calc(
+    (var(--prs-canvas-width) - 2 * var(--prs-space-slide) - var(--prs-space-column)) / 2
+  );
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title)
+  );
+}
+
+/* --- two-col (T3.7): заголовок колонки резервирует две строки (h3 40px ×
+   line-height 1.4 × 2 = 112px). Один и тот же верх контента в обеих колонках,
+   даже если заголовок одной из них переносится (08-two-col: «Реальность:
+   распределение перекошено» → 112px, слева «Идеал: …» → те же 112px, списки
+   стартуют на 334.39px). Однострочные заголовки получают ровный верхний ряд;
+   min-height не меняет ширину/слоты и проверен Chromium на всех two-col
+   фикстур и реальных дек (контент остаётся в области тела до 984px). --- */
+.prs-slide[data-layout="two-col"] > [data-slot="left"] > h3:first-child,
+.prs-slide[data-layout="two-col"] > [data-slot="right"] > h3:first-child {
+  min-height: calc(var(--prs-size-h3) * var(--prs-line-height) * 2);
+}
+
+/* --- comparison: заголовки колонок --- */
+.prs-slide[data-layout="comparison"] > [data-slot="left"] > :first-child,
+.prs-slide[data-layout="comparison"] > [data-slot="right"] > :first-child {
+  color: var(--prs-color-accent);
+}
+
+/* --- steps: шаги — поток grid-строк в области тела, не абсолютное наложение --- */
+.prs-slide[data-layout="steps"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  align-content: start;
+  row-gap: var(--prs-space-element);
+  padding-top: calc(
+    var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title)
+  );
+}
+.prs-slide[data-layout="steps"] > [data-slot="steps"] {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+/* --- diagram: SVG вписан в слот; подпись — в собственной нижней полосе --- */
+.prs-slide[data-layout="diagram"] > [data-slot="diagram"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(
+    var(--prs-canvas-height) - 2 * var(--prs-space-slide) - var(--prs-size-h2) * var(--prs-line-height) -
+      var(--prs-space-title) - var(--prs-space-element) - var(--prs-size-caption) * var(--prs-line-height)
+  );
+}
+.prs-slide[data-layout="diagram"] > [data-slot="diagram"] svg {
+  width: 100%;
+  height: 100%;
+}
+.prs-slide[data-layout="diagram"] > [data-slot="caption"] {
+  left: var(--prs-space-slide);
+  bottom: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+
+/* --- table (T3.6; T3.7): строки — по контенту + padding ячеек, а не растянуты
+   на высоту слота (было 95–165px на строку). height: auto у table: бокс
+   таблицы заканчивается за последней строкой; ячейки — vertical-align: middle
+   (base.css). Ширина/левый край/верх прежние (1728, left 96, top 198.39),
+   L010/L016 не меняются.
+   Необязательная подпись caption — в собственной нижней полосе, как у
+   diagram/image-focus (bottom: S, высота строки --prs-size-caption ×
+   --prs-line-height = 39.2px → 944.8…984). :has-укорачивание слота больше не
+   нужно: таблица растёт от 198.39 вниз, а подпись занимает нижнюю полосу;
+   пересечение ловит L003. 6×5 с ячейками до 2 строк (~587px) влезает с
+   запасом; 3-строчные ячейки (778px, низ 976) наезжают на подпись. Без
+   caption таблица может занимать всю область тела до 984. --- */
+.prs-slide[data-layout="table"] > [data-slot="table"] {
+  height: auto;
+}
+.prs-slide[data-layout="table"] > [data-slot="caption"] {
+  left: var(--prs-space-slide);
+  bottom: var(--prs-space-slide);
+  width: calc(var(--prs-canvas-width) - 2 * var(--prs-space-slide));
+  height: auto;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+
+/* --- quote: flex-колонка text → author (T1.5c; T3.7): цитата в 4 строки не
+   перекрывает автора; атрибуция идёт сразу за цитатой через row-gap
+   --prs-space-element (24px), а не прижата к нижнему краю (отрыв 39-quote
+   был 540.8px). Кегль атрибуции — --prs-size-caption (28px), как у подписей. --- */
+.prs-slide[data-layout="quote"] {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--prs-space-element);
+}
+.prs-slide[data-layout="quote"] > [data-slot="text"],
+.prs-slide[data-layout="quote"] > [data-slot="author"] {
+  position: static;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+}
+.prs-slide[data-layout="quote"] > [data-slot="text"] {
+  font-size: var(--prs-size-h2);
+  line-height: calc(var(--prs-size-h2) * var(--prs-line-height));
+}
+.prs-slide[data-layout="quote"] > [data-slot="author"] {
+  margin-top: 0;
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+}
+
+/* --- summary: итоги + «дальше» потоком (T1.5c п.14): flex-колонка в области
+   тела (padding-top = S + T + space-title); points растягивается на остаток,
+   next прижат к низу и занимает полосу своей фактической высоты (group h3+p,
+   а не только одна строка p). Раньше points имел фиксированную высоту под
+   одну строку next → next из h3+p (124.8px) перекрывал points на 56px (L003). --- */
+.prs-slide[data-layout="summary"] {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--prs-space-element);
+  padding-top: calc(
+    var(--prs-space-slide) + var(--prs-size-h2) * var(--prs-line-height) + var(--prs-space-title)
+  );
+}
+.prs-slide[data-layout="summary"] > [data-slot="points"],
+.prs-slide[data-layout="summary"] > [data-slot="next"] {
+  position: static;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+  bottom: auto;
+}
+.prs-slide[data-layout="summary"] > [data-slot="points"] {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.prs-slide[data-layout="summary"] > [data-slot="next"] {
+  margin-top: auto;
+  color: var(--prs-color-accent);
+}
+
+/* --- free: поток; стили — в <style> слайда --- */
+.prs-slide[data-layout="free"] > * + * {
+  margin-top: var(--prs-space-element);
+}
+/* T1.5c K2: data-locked — координаты холста (ADR-04); потоковый margin-top
+   сдвигал locked с inline top:160px до 184px. */
+.prs-slide[data-layout="free"] > [data-locked="true"] {
+  margin-top: 0;
+}
+.prs-slide[data-layout="free"] > [data-locked="true"] + * {
+  margin-top: 0;
+}
+</style>
+<style id="prs-katex">
+@font-face{font-display:block;font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_AMS-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url(../assets/fonts/KaTeX_Caligraphic-Bold.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Caligraphic-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url(../assets/fonts/KaTeX_Fraktur-Bold.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Fraktur-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url(../assets/fonts/KaTeX_Main-Bold.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url(../assets/fonts/KaTeX_Main-BoldItalic.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url(../assets/fonts/KaTeX_Main-Italic.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Main-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url(../assets/fonts/KaTeX_Math-BoldItalic.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url(../assets/fonts/KaTeX_Math-Italic.woff2) format("woff2")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url(../assets/fonts/KaTeX_SansSerif-Bold.woff2) format("woff2")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url(../assets/fonts/KaTeX_SansSerif-Italic.woff2) format("woff2")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_SansSerif-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Script-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Size1-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Size2-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Size3-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Size4-Regular.woff2) format("woff2")}@font-face{font-display:block;font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url(../assets/fonts/KaTeX_Typewriter-Regular.woff2) format("woff2")}.katex{font:normal 1.21em KaTeX_Main,math,Times New Roman,serif;line-height:1.2;position:relative;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.19.2"}.katex .katex-mathml{border:0;-webkit-clip-path:inset(50%);clip-path:inset(50%);height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.katex-newline{display:block}.katex .katex-base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .katex-base,.katex .katex-strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .mathsfit,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .katex-vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .katex-thinbox{display:inline-flex;flex-direction:row;max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .katex-hdashline,.katex .katex-hline,.katex .katex-overline .overline-line,.katex .katex-rule,.katex .katex-underline .underline-line,.katex .mfrac .frac-line{min-height:1px}.katex .mspace{display:inline-block}.katex .katex-smash{display:inline;line-height:0}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.katex-inner,.katex .llap>.katex-inner,.katex .rlap>.katex-inner{position:absolute}.katex .clap>.katex-fix,.katex .llap>.katex-fix,.katex .rlap>.katex-fix{display:inline-block}.katex .llap>.katex-inner{right:0}.katex .clap>.katex-inner,.katex .rlap>.katex-inner{left:0}.katex .clap>.katex-inner>span{margin-left:-50%;margin-right:50%}.katex .katex-rule{border:0 solid;display:inline-block;position:relative}.katex .katex-hline,.katex .katex-overline .overline-line,.katex .katex-underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .katex-hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.katex-root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .katex-sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .katex-sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .katex-sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .katex-sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .katex-sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .katex-sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .katex-sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .katex-sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .katex-sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .katex-sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .katex-sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .katex-sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .katex-sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .katex-sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .katex-sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .katex-sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .katex-sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .katex-sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .katex-sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .katex-sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .katex-sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .katex-sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .katex-sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .katex-sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .katex-sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .katex-sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .katex-sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .katex-sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .katex-sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .katex-sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .katex-sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .katex-sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .katex-sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .katex-sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .katex-sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .katex-sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .katex-sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .katex-sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .katex-sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .katex-sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .katex-sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .katex-sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .katex-sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .katex-sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .katex-sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .katex-sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .katex-sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .katex-sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .katex-sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .katex-sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .katex-sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .katex-sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .katex-sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .katex-sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .katex-sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .katex-sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .katex-sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .katex-sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .katex-sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .katex-sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .katex-sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .katex-sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .katex-sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .katex-sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .katex-sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .katex-sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .katex-sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .katex-sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .katex-sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .katex-sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .katex-sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .katex-sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .katex-sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .katex-sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .katex-sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .katex-sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .katex-sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .katex-sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .katex-sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .katex-sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .katex-sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .katex-sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .katex-sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .katex-sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .katex-sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .katex-sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .katex-sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .katex-sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .katex-sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .katex-sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .katex-sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .katex-sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .katex-sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .katex-sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .katex-sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .katex-sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .katex-sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .katex-sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .katex-sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .katex-sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .katex-sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .katex-sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .katex-sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .katex-sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .katex-sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .katex-sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .katex-sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .katex-sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .katex-sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .katex-sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .katex-sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .katex-sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .katex-sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .katex-sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .katex-sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .katex-sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .katex-sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .katex-sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .katex-sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .katex-sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .katex-sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .katex-accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .katex-accent .accent-body{position:relative}.katex .katex-accent .accent-body:not(.accent-full){width:0}.katex .katex-overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex svg{fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .katex-stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .katex-stretchy:after,.katex .katex-stretchy:before{content:""}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .katex-sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .reflectbox{display:inline-block;transform:scaleX(-1)}.katex .eqn-num:before{content:"(" counter(katexEqnNo) ")";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:"(" counter(mmlEqnNo) ")";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.katex-tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.katex-tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}
+</style>
+</head>
+<body>
+<div class="prs-slide" data-slide-id="why-algorithms" data-layout="bullets" data-index="2">
+<h2 data-slot="title" data-id="title">Why algorithms matter</h2>
+<ul data-slot="bullets" data-id="bullets">
+  <li data-id="b1">An algorithm is a finite sequence of unambiguous steps</li>
+  <li data-id="b2">Correctness always matters more than cleverness</li>
+  <li data-id="b3">Running time grows with the input size <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></li>
+  <li data-id="b4">We compare growth rates and ignore constant factors</li>
+  <li data-id="b5">Notation such as <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> describes scaling</li>
+</ul>
+</div>
+</body>
+</html>

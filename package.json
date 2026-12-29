@@ -1,0 +1,61 @@
+{
+  "name": "dsh-presentation-studio",
+  "version": "0.0.0",
+  "description": "Плагин Presentation Studio для DeepSeek Harness: подготовка, редактирование и экспорт HTML/PDF-презентаций.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MADTeacher/dsh-presentation-studio.git"
+  },
+  "homepage": "https://github.com/MADTeacher/dsh-presentation-studio#readme",
+  "bugs": {
+    "url": "https://github.com/MADTeacher/dsh-presentation-studio/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "postinstall": "node packages/cli/scripts/link-root-bin.mjs",
+    "preverify": "node packages/cli/scripts/link-root-bin.mjs",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "eslint .",
+    "test:unit": "vitest run --project verify --exclude \"src/core-patch/**\" --exclude \"src/golden.test.ts\" --exclude \"src/lint-fixtures.test.ts\" --exclude \"src/export-fixtures.test.ts\" --exclude \"src/plugin/**\" --exclude \"src/editor/**\" --exclude \"src/versioning/**\" --exclude \"src/history/**\"",
+    "test:golden": "vitest run packages/verify/src/golden.test.ts",
+    "test:lint-fixtures": "vitest run packages/verify/src/lint-fixtures.test.ts",
+    "test:patches": "vitest run packages/verify/src/core-patch",
+    "test:edit-golden": "vitest run --project verify packages/verify/src/editor",
+    "test:versioning": "vitest run --project verify packages/verify/src/versioning",
+    "test:history": "vitest run --project verify packages/verify/src/history",
+    "test:export": "vitest run packages/verify/src/export-fixtures.test.ts",
+    "build:client": "node packages/plugin-dsh/scripts/build-client.mjs",
+    "build:host": "node packages/plugin-dsh/scripts/build-host.mjs",
+    "build:plugin": "node packages/plugin-dsh/scripts/build-client.mjs && node packages/plugin-dsh/scripts/build-host.mjs",
+    "build": "pnpm run build:plugin",
+    "clean": "node scripts/clean.mjs",
+    "pack:plugin": "node scripts/pack-plugin.mjs",
+    "test:plugin-build": "vitest run --project verify packages/verify/src/plugin/plugin-build.test.ts packages/verify/src/plugin/host-bundle.test.ts",
+    "test:tool-contracts": "vitest run --project verify packages/verify/src/plugin --no-file-parallelism --exclude \"src/plugin/plugin-build.test.ts\" --exclude \"src/plugin/host-bundle.test.ts\"",
+    "test:plugin": "vitest run --project verify packages/verify/src/plugin --no-file-parallelism",
+    "test:e2e": "playwright test",
+    "test:skill": "vitest run --project verify packages/verify/src/skill",
+    "test:core-ingest": "vitest run --project verify packages/verify/src/core-ingest",
+    "test:eval": "vitest run --project verify packages/verify/src/eval",
+    "skill:build": "node skill/scripts/build.mjs",
+    "skill:budget": "node skill/scripts/budget.mjs",
+    "eval": "node eval/run.mjs",
+    "licenses": "node packages/verify/scripts/licenses.mjs && node packages/verify/scripts/direct-deps.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run test:unit && npm run test:golden && npm run test:lint-fixtures && npm run test:patches && npm run test:edit-golden && npm run test:versioning && npm run test:history && npm run test:export && npm run build:plugin && npm run test:plugin-build && npm run test:tool-contracts && npm run skill:build -- --check && npm run skill:budget && npm run licenses",
+    "setup:browser": "node packages/plugin-dsh/scripts/setup-browser.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

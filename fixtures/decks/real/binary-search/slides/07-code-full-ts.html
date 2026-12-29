@@ -1,0 +1,28 @@
+---
+id: implementation-ts
+layout: code-full
+title: Реализация на TypeScript
+notes: |
+  Полный рабочий код: прочитать целиком, затем обсудить выбор return -1 как сигнала «не найдено».
+  Обратить внимание на strict-режим TypeScript: тип number[] и явный возврат из всех веток.
+---
+<h2 data-slot="title" data-id="title">Реализация на TypeScript</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-ts">function binarySearch(a: readonly number[], x: number): number {
+  let lo = 0;
+  let hi = a.length - 1;
+
+  while (lo &lt;= hi) {
+    // double: lo + hi точен до 2^53 (длина массива ≤ 2^32 − 1), а >> 1 даёт int32.
+    const mid = Math.floor((lo + hi) / 2);
+
+    if (a[mid] === x) return mid;      // нашли
+    if (a[mid] &lt; x) lo = mid + 1;      // x справа
+    else            hi = mid - 1;      // x слева
+  }
+
+  return -1;                           // интервал пуст — элемента нет
+}
+
+const sorted = [2, 5, 8, 12, 16, 23, 38, 56];
+console.log(binarySearch(sorted, 23)); // 5
+console.log(binarySearch(sorted, 7));  // -1</code></pre>

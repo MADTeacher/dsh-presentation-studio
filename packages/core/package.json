@@ -1,0 +1,27 @@
+{
+  "name": "@prs/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource/jetbrains-mono": "6.0.0",
+    "@mozilla/readability": "0.6.0",
+    "@prs/runtime": "workspace:*",
+    "katex": "0.19.2",
+    "mermaid": "13.0.0",
+    "parse5": "8.1.1",
+    "playwright": "1.66.1",
+    "shiki": "4.8.2",
+    "unpdf": "3.1.0",
+    "word-extractor": "1.0.4",
+    "yaml": "2.9.1"
+  }
+}

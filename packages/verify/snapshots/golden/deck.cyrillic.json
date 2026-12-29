@@ -1,0 +1,315 @@
+{
+  "format": 1,
+  "generator": "@prs/core 0.1.0",
+  "id": "binary-search-ru",
+  "title": "Бинарный поиск — кратко",
+  "theme": "default",
+  "slides": 8,
+  "lint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "slides_detail": [
+    {
+      "id": "title",
+      "index": 0,
+      "file": "slides/01-title.html",
+      "layout": "title",
+      "title": "Бинарный поиск — кратко",
+      "fragments": 0,
+      "notes": true,
+      "transition": "fade",
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 23
+        },
+        {
+          "id": "subtitle",
+          "kind": "text",
+          "slot": "subtitle",
+          "chars": 38
+        },
+        {
+          "id": "meta",
+          "kind": "text",
+          "slot": "meta",
+          "chars": 27
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/01.png"
+    },
+    {
+      "id": "why-search",
+      "index": 1,
+      "file": "slides/02-bullets.html",
+      "layout": "bullets",
+      "title": "Зачем нужен бинарный поиск",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 26
+        },
+        {
+          "id": "bullets",
+          "kind": "list",
+          "slot": "bullets",
+          "chars": 176
+        },
+        {
+          "id": "b1",
+          "kind": "list-item",
+          "chars": 42
+        },
+        {
+          "id": "b2",
+          "kind": "list-item",
+          "chars": 42
+        },
+        {
+          "id": "b3",
+          "kind": "list-item",
+          "chars": 35
+        },
+        {
+          "id": "b4",
+          "kind": "list-item",
+          "chars": 44
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/02.png"
+    },
+    {
+      "id": "complexity",
+      "index": 2,
+      "file": "slides/03-formula.html",
+      "layout": "two-col",
+      "title": "Сложность алгоритма",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 19
+        },
+        {
+          "id": "left",
+          "kind": "group",
+          "slot": "left",
+          "chars": 108
+        },
+        {
+          "id": "right",
+          "kind": "group",
+          "slot": "right",
+          "chars": 121
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/03.png"
+    },
+    {
+      "id": "code-search",
+      "index": 3,
+      "file": "slides/04-code.html",
+      "layout": "code-walk",
+      "title": "Бинарный поиск на TypeScript",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 28
+        },
+        {
+          "id": "code-main",
+          "kind": "code",
+          "slot": "code",
+          "chars": 400
+        },
+        {
+          "id": "notes",
+          "kind": "list",
+          "slot": "notes",
+          "chars": 114
+        },
+        {
+          "id": "n1",
+          "kind": "list-item",
+          "chars": 39
+        },
+        {
+          "id": "n2",
+          "kind": "list-item",
+          "chars": 42
+        },
+        {
+          "id": "n3",
+          "kind": "list-item",
+          "chars": 23
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/04.png"
+    },
+    {
+      "id": "operations",
+      "index": 4,
+      "file": "slides/05-table.html",
+      "layout": "table",
+      "title": "Сложность операций",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 18
+        },
+        {
+          "id": "table",
+          "kind": "table",
+          "slot": "table",
+          "chars": 218
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/05.png"
+    },
+    {
+      "id": "how-search-works",
+      "index": 5,
+      "file": "slides/06-steps.html",
+      "layout": "steps",
+      "title": "Как идёт поиск",
+      "fragments": 4,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 14
+        },
+        {
+          "id": "step-1",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 46
+        },
+        {
+          "id": "step-2",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 78
+        },
+        {
+          "id": "step-3",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 56
+        },
+        {
+          "id": "step-4",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 57
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/06.png"
+    },
+    {
+      "id": "loop-vs-recursion",
+      "index": 6,
+      "file": "slides/07-comparison.html",
+      "layout": "comparison",
+      "title": "Цикл или рекурсия",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 17
+        },
+        {
+          "id": "left",
+          "kind": "group",
+          "slot": "left",
+          "chars": 115
+        },
+        {
+          "id": "right",
+          "kind": "group",
+          "slot": "right",
+          "chars": 106
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/07.png"
+    },
+    {
+      "id": "takeaways",
+      "index": 7,
+      "file": "slides/08-free.html",
+      "layout": "free",
+      "title": "Что запомнить",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "chars": 13
+        },
+        {
+          "id": "points",
+          "kind": "list",
+          "chars": 204
+        },
+        {
+          "id": "p1",
+          "kind": "list-item",
+          "chars": 39
+        },
+        {
+          "id": "p2",
+          "kind": "list-item",
+          "chars": 46
+        },
+        {
+          "id": "p3",
+          "kind": "list-item",
+          "chars": 45
+        },
+        {
+          "id": "p4",
+          "kind": "list-item",
+          "chars": 61
+        },
+        {
+          "id": "card-homework",
+          "kind": "group",
+          "chars": 225
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/08.png"
+    }
+  ]
+}

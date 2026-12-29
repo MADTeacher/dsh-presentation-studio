@@ -1,0 +1,30 @@
+---
+id: boundaries
+layout: comparison
+title: "Левая и правая границы: <= vs <"
+notes: |
+  Классическое место ошибок: смешение условия цикла и сдвигов границ ломает алгоритм.
+  Правило: условие lo <= hi — пара с hi = mid - 1; условие lo < hi — пара с hi = mid.
+  Разобрать обе ловушки: при lo == hi и a[mid] > x сдвиг hi = mid зацикливает цикл, а hi = mid - 1 в полуинтервале теряет ответ.
+---
+<h2 data-slot="title" data-id="title">Левая и правая границы: &lt;= vs &lt;</h2>
+<div data-slot="left" data-id="box-left">
+  <h3>Закрытый интервал [lo, hi]</h3>
+  <ul data-id="list-left">
+    <li data-id="n1">Условие цикла: <code>lo&nbsp;&lt;=&nbsp;hi</code></li>
+    <li data-id="n2">Сдвиги: <code>lo&nbsp;=&nbsp;mid&nbsp;+&nbsp;1</code>, <code>hi&nbsp;=&nbsp;mid&nbsp;-&nbsp;1</code></li>
+    <li data-id="n3">Ищет точное значение, возвращает <code>mid</code></li>
+    <li data-id="n4">Типичная ошибка: <code>hi&nbsp;=&nbsp;mid</code> при <code>lo&nbsp;&lt;=&nbsp;hi</code> — на <code>lo&nbsp;==&nbsp;hi</code> и <code>a[mid]&nbsp;&gt;&nbsp;x</code> зацикливается</li>
+    <li data-id="n5">Типичная ошибка: <code>lo&nbsp;=&nbsp;mid</code> при <code>lo&nbsp;&lt;=&nbsp;hi</code> — на <code>lo&nbsp;==&nbsp;hi</code> и <code>a[mid]&nbsp;&lt;&nbsp;x</code> зацикливается</li>
+  </ul>
+</div>
+<div data-slot="right" data-id="box-right">
+  <h3>Полуинтервал [lo, hi)</h3>
+  <ul data-id="list-right">
+    <li data-id="n6">Условие цикла: <code>lo&nbsp;&lt;&nbsp;hi</code></li>
+    <li data-id="n7">Сдвиги: <code>lo&nbsp;=&nbsp;mid&nbsp;+&nbsp;1</code>, <code>hi&nbsp;=&nbsp;mid</code></li>
+    <li data-id="n8">Ищет левую границу: lower_bound, первый элемент ≥ x</li>
+    <li data-id="n9">Типичная ошибка: <code>lo&nbsp;&lt;=&nbsp;hi</code> с <code>hi&nbsp;=&nbsp;mid</code> — на <code>lo&nbsp;==&nbsp;hi</code> и <code>a[mid]&nbsp;&gt;&nbsp;x</code> зацикливается</li>
+    <li data-id="n10">Типичная ошибка: <code>hi&nbsp;=&nbsp;mid&nbsp;-&nbsp;1</code> в правой ветви теряет ответ</li>
+  </ul>
+</div>

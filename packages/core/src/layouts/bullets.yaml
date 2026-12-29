@@ -1,0 +1,27 @@
+id: bullets
+name: Список
+purpose: Ключевые тезисы маркированным списком
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: bullets
+    required: true
+    kinds: [list]
+constraints:
+  maxItems: 6
+  maxWords: 12
+template: |
+  <h2 data-slot="title" data-id="title">Заголовок слайда</h2>
+  <ul data-slot="bullets" data-id="bullets">
+    <li data-id="b1">Первый тезис</li>
+    <li data-id="b2">Второй тезис</li>
+    <li data-id="b3">Третий тезис</li>
+  </ul>
+example: |
+  <h2 data-slot="title" data-id="title">Сложность алгоритма</h2>
+  <ul data-slot="bullets" data-id="bullets">
+    <li data-id="b1">Время: O(log n)</li>
+    <li data-id="b2">Память: O(1)</li>
+    <li data-id="b3">Массив отсортирован заранее</li>
+  </ul>

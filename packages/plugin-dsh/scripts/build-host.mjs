@@ -1,0 +1,624 @@
+/**
+ * Deterministic builder for the Presentation Studio host half (T7.1).
+ *
+ * 1. `esbuild` bundles `src/index.ts` TOGETHER with the TypeScript sources of
+ *    `@prs/core` and `@prs/runtime` into one readable ESM file
+ *    `dist/host/index.js` (format `esm`, platform `node`, target `node24`,
+ *    no minify, no sourcemap, no legal comments, UTF-8). The ONLY externals are
+ *    the npm runtime dependencies declared in `packages/plugin-dsh/package.json`
+ *    (`dependencies`, exactly 12 exact pins). `@prs/core` / `@prs/runtime` are
+ *    deliberately NOT external: they have no registry publication and the
+ *    tarball must install without any `@prs/*` dependency.
+ * 2. The files core/runtime read from disk at runtime are copied byte-for-byte
+ *    next to the bundle, because `import.meta.url` inside the bundle points at
+ *    `dist/host/index.js`:
+ *      - `core/src/theme/*.css` (3)            → `dist/host/theme/<name>`
+ *      - `core/src/layouts/*.yaml` (15)        → `dist/host/<name>` (flat: LAYOUTS_DIR = bundle dir)
+ *      - `runtime/src/runtime.template.js`     → `dist/host/runtime.template.js`
+ *      - `runtime/src/runtime.css`             → `dist/host/runtime.css`
+ *    New theme/layout files are picked up automatically; a missing directory
+ *    or an empty composition fails the build.
+ * 3. Publishing is atomic and idempotent (same contract as `build-client.mjs`,
+ *    T5.3 A): all bytes are assembled in memory first; an existing file with
+ *    identical bytes is not touched at all (mtime stays stable); otherwise a
+ *    unique `*.tmp` in the same directory is renamed over the target with short
+ *    retries on the Windows sharing errors EPERM/EACCES/EBUSY (~1 s), removed
+ *    on failure, and reported as `cannot publish <target>`. No `*.tmp` remains.
+ * 4. Concurrent builds are serialized through `dist/.build-host.lock`
+ *    (`O_CREAT | O_EXCL`, the same lock-file pattern as the T5.3
+ *    `ensureClientBuilt` helper; stale locks of dead processes are reclaimed and
+ *    waiters fail after a bounded timeout). The lock itself lives in `dist/`,
+ *    NOT in `dist/host/`, so the host artifact directory always contains only
+ *    the bundle and its 20 assets. A second builder therefore waits for the
+ *    first one and then takes the idempotent no-write path.
+ * 5. After publishing, anything unexpected in `dist/host/` (a stale asset of a
+ *    removed layout, a leftover temp file) is pruned, so the directory always
+ *    has exactly the expected composition.
+ * 6. The script verifies its own output before publishing: every bare import
+ *    specifier is one of the declared dependencies, exactly the 7 imported +
+ *    5 asset-only packages are used, no `@prs/*` / `@deepseek-ai/*` / relative /
+ *    `workspace:` specifier, no dev-only entry markers, no absolute checkout
+ *    paths. The build summary is stable and parsed by the tests:
+ *      `@madteacher/dsh-presentation-studio: host/index.js <bytes> байт, deps: 12, assets: 20, sha256: <hex16>`
+ *
+ * `build-host.mjs` never touches `dist/client.js` / `dist/editor.bundle.js`.
+ */
+import { build } from 'esbuild';
+import { createHash, randomBytes } from 'node:crypto';
+import {
+  closeSync,
+  existsSync,
+  mkdirSync,
+  openSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { hostname } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const PACKAGE_NAME = '@madteacher/dsh-presentation-studio';
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const pluginRoot = resolve(scriptDir, '..');
+const repoRoot = resolve(pluginRoot, '..', '..');
+
+const coreRoot = join(pluginRoot, '..', 'core');
+const runtimeRoot = join(pluginRoot, '..', 'runtime');
+const distDir = join(pluginRoot, 'dist');
+const hostDir = join(distDir, 'host');
+const bundleFile = join(hostDir, 'index.js');
+const LOCK_FILE = join(distDir, '.build-host.lock');
+
+const ENTRY = 'packages/plugin-dsh/src/index.ts';
+const EXPECTED_DEPENDENCY_COUNT = 12;
+
+/**
+ * The runtime dependencies that the host graph imports by package name (7).
+ * Kept explicit so an accidental change of the externals (for example esbuild
+ * starting/stopping to inline a package) fails the build instead of shipping a
+ * silently different bundle.
+ */
+const EXPECTED_IMPORTED = ['katex', 'parse5', 'playwright', 'shiki', 'unpdf', 'word-extractor', 'yaml'];
+
+/**
+ * Runtime dependencies that are resolved lazily at runtime with
+ * `require.resolve` / `resolvePackageDir` and therefore appear only as string
+ * literals in the bundle (5): mermaid, reveal.js, Readability, the two fonts.
+ */
+const EXPECTED_ASSET_ONLY = [
+  '@fontsource-variable/inter',
+  '@fontsource/jetbrains-mono',
+  '@mozilla/readability',
+  'mermaid',
+  'reveal.js',
+];
+
+/** Static banner at the top of the bundle (no timestamps, no absolute paths). */
+const BANNER = `/* ${PACKAGE_NAME} host bundle. Generated by scripts/build-host.mjs; do not edit by hand. */`;
+
+/* -------------------------------------------------------------------------- */
+/* Lock (cross-process, same O_EXCL pattern as T5.3 ensureClientBuilt)        */
+/* -------------------------------------------------------------------------- */
+
+const LOCK_WAIT_TIMEOUT_MS = 60_000;
+const LOCK_POLL_MS = 50;
+const LOCK_STALE_MS = 60_000;
+
+function sleep(ms) {
+  return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
+}
+
+function isProcessAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    // EPERM = the process exists but belongs to someone else; ESRCH = gone.
+    return error && error.code === 'EPERM';
+  }
+}
+
+/** `O_CREAT | O_EXCL`: exactly one builder wins. */
+function tryAcquireLock() {
+  let fd;
+  try {
+    fd = openSync(LOCK_FILE, 'wx');
+  } catch (error) {
+    if (error && error.code === 'EEXIST') return false;
+    throw error;
+  }
+  try {
+    try {
+      writeFileSync(fd, JSON.stringify({ pid: process.pid, startedAt: Date.now(), host: hostname() }), 'utf8');
+    } finally {
+      closeSync(fd);
+    }
+  } catch (error) {
+    try {
+      unlinkSync(LOCK_FILE);
+    } catch {
+      // best-effort cleanup of our half-created lock
+    }
+    throw error;
+  }
+  return true;
+}
+
+function readLockRaw() {
+  try {
+    return readFileSync(LOCK_FILE, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+function isLockStale(raw) {
+  let pid = null;
+  let startedAt = null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (typeof parsed.pid === 'number' && Number.isInteger(parsed.pid) && parsed.pid > 0) pid = parsed.pid;
+    if (typeof parsed.startedAt === 'number' && Number.isFinite(parsed.startedAt)) startedAt = parsed.startedAt;
+  } catch {
+    // The owner created the file with O_EXCL and is writing its body right now:
+    // an empty/unparseable lock is stale only once it is old.
+  }
+  if (pid !== null && !isProcessAlive(pid)) return true;
+  let age;
+  try {
+    age = Date.now() - statSync(LOCK_FILE).mtimeMs;
+  } catch {
+    return false;
+  }
+  if (age > LOCK_STALE_MS) return true;
+  return startedAt !== null && Date.now() - startedAt > LOCK_STALE_MS;
+}
+
+/** Removes an abandoned lock only if nobody replaced it in the meantime. */
+function removeLockIfUnchanged(raw) {
+  try {
+    if (readFileSync(LOCK_FILE, 'utf8') !== raw) return false;
+    unlinkSync(LOCK_FILE);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function acquireLock() {
+  mkdirSync(distDir, { recursive: true });
+  const deadline = Date.now() + LOCK_WAIT_TIMEOUT_MS;
+  for (;;) {
+    if (tryAcquireLock()) return;
+    const raw = readLockRaw();
+    if (raw !== null && isLockStale(raw) && removeLockIfUnchanged(raw)) {
+      await sleep(10);
+      continue;
+    }
+    if (Date.now() >= deadline) {
+      throw new Error(
+        'cannot acquire the host build lock ' +
+          LOCK_FILE +
+          ' within ' +
+          LOCK_WAIT_TIMEOUT_MS +
+          ' ms' +
+          (raw === null ? ' (lock disappeared while polling)' : ' (held by ' + raw.trim() + ')'),
+      );
+    }
+    await sleep(LOCK_POLL_MS);
+  }
+}
+
+/** Removes the lock only when it is still ours. */
+function releaseOwnLock() {
+  try {
+    const parsed = JSON.parse(readFileSync(LOCK_FILE, 'utf8'));
+    if (parsed.pid === process.pid) unlinkSync(LOCK_FILE);
+  } catch {
+    // already gone or replaced after a stale takeover
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Inputs                                                                      */
+/* -------------------------------------------------------------------------- */
+
+function stripBom(text) {
+  return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+}
+
+/** The 12 exact runtime dependencies of the package; any drift fails the build. */
+function readDependencies() {
+  const manifest = JSON.parse(stripBom(readFileSync(join(pluginRoot, 'package.json'), 'utf8')));
+  const dependencies = manifest.dependencies;
+  if (dependencies === null || typeof dependencies !== 'object' || Array.isArray(dependencies)) {
+    throw new Error('packages/plugin-dsh/package.json has no dependencies object');
+  }
+  const names = Object.keys(dependencies).sort();
+  if (names.length !== EXPECTED_DEPENDENCY_COUNT) {
+    throw new Error(
+      'expected exactly ' +
+        EXPECTED_DEPENDENCY_COUNT +
+        ' runtime dependencies in packages/plugin-dsh/package.json, found ' +
+        names.length +
+        ': ' +
+        names.join(', '),
+    );
+  }
+  for (const name of names) {
+    const version = dependencies[name];
+    if (name.startsWith('@prs/') || name.startsWith('@deepseek-ai/')) {
+      throw new Error('runtime dependency ' + name + ' must not be a workspace/DSH package');
+    }
+    if (typeof version !== 'string' || version.includes('workspace:') || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
+      throw new Error('runtime dependency ' + name + ' must be pinned to an exact version, got ' + JSON.stringify(version));
+    }
+  }
+  return { manifest, dependencies, names };
+}
+
+/** Sorted files with `suffix` directly inside `dir`; missing/empty directories fail. */
+function listFiles(dir, suffix, label) {
+  if (!existsSync(dir)) throw new Error('missing ' + label + ' directory: ' + dir);
+  let entries;
+  try {
+    entries = readdirSync(dir, { withFileTypes: true });
+  } catch (error) {
+    throw new Error('cannot read ' + label + ' directory ' + dir + ': ' + (error && error.message ? error.message : String(error)));
+  }
+  const names = entries
+    .filter((entry) => entry.isFile() && entry.name.endsWith(suffix))
+    .map((entry) => entry.name)
+    .sort();
+  if (names.length === 0) throw new Error('no ' + suffix + ' files in ' + label + ' directory ' + dir);
+  return names;
+}
+
+function readAsset(source, target) {
+  let bytes;
+  try {
+    bytes = readFileSync(source);
+  } catch (error) {
+    throw new Error('cannot read asset ' + source + ': ' + (error && error.message ? error.message : String(error)));
+  }
+  if (bytes.length === 0) throw new Error('asset is empty: ' + source);
+  return { source, target, bytes };
+}
+
+/**
+ * Every file core/runtime expect next to the bundle, read into memory as raw
+ * bytes. Targets are POSIX paths relative to `dist/host/`.
+ */
+function collectAssets() {
+  const assets = [];
+
+  // Theme CSS: `theme.ts` reads `./theme/<name>` relative to the bundle module,
+  // `tokens.ts` reads `<bundle dir>/theme/<theme>.tokens.css`.
+  const themeDir = join(coreRoot, 'src', 'theme');
+  for (const name of listFiles(themeDir, '.css', 'core theme')) {
+    assets.push(readAsset(join(themeDir, name), 'theme/' + name));
+  }
+
+  // Layout catalog: `LAYOUTS_DIR = dirname(fileURLToPath(import.meta.url))` and
+  // `readdirSync(...).filter(*.yaml)` — flat in the bundle directory.
+  const layoutsDir = join(coreRoot, 'src', 'layouts');
+  for (const name of listFiles(layoutsDir, '.yaml', 'core layouts')) {
+    assets.push(readAsset(join(layoutsDir, name), name));
+  }
+
+  // Runtime bridge files: `new URL('./runtime.template.js' | './runtime.css', import.meta.url)`.
+  for (const name of ['runtime.template.js', 'runtime.css']) {
+    const source = join(runtimeRoot, 'src', name);
+    if (!existsSync(source) || !statSync(source).isFile()) throw new Error('missing runtime asset: ' + source);
+    assets.push(readAsset(source, name));
+  }
+
+  assets.sort((a, b) => (a.target < b.target ? -1 : a.target > b.target ? 1 : 0));
+  const seen = new Set();
+  for (const asset of assets) {
+    if (seen.has(asset.target)) throw new Error('duplicate asset target: ' + asset.target);
+    seen.add(asset.target);
+  }
+  return assets;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Gates on the built artifact                                                 */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Bare import specifiers of the bundle: static `import … from "x"`, side-effect
+ * `import "x"`, `export … from "x"` and dynamic `import("x")`. Only the
+ * specifier strings are extracted, never arbitrary bundle text.
+ */
+export function collectImportSpecifiers(text) {
+  const found = new Set();
+  const add = (specifier) => {
+    // Node builtins (`node:fs`, `node:path`, …) are runtime-provided, never npm
+    // dependencies; only package specifiers take part in the externals contract.
+    if (typeof specifier === 'string' && specifier !== '' && !specifier.startsWith('node:')) found.add(specifier);
+  };
+  for (const match of text.matchAll(/^[ \t]*import\s+(?:[^'";]*?\s+from\s+)?["']([^"']+)["']/gm)) add(match[1]);
+  for (const match of text.matchAll(/^[ \t]*export\s+[^'";]*?\s+from\s+["']([^"']+)["']/gm)) add(match[1]);
+  for (const match of text.matchAll(/\bimport\s*\(\s*["']([^"']+)["']\s*\)/g)) add(match[1]);
+  return [...found].sort();
+}
+
+function assertNoAbsolutePaths(text) {
+  const forbidden = new Set();
+  const roots = new Set([repoRoot, repoRoot.replace(/\\/g, '/'), pluginRoot, pluginRoot.replace(/\\/g, '/')]);
+  for (const root of roots) if (root !== '' && text.includes(root)) forbidden.add(root);
+  if (/file:\/\/\/[A-Za-z]:[\\/]/.test(text)) forbidden.add('file:///<drive>:');
+  for (const match of text.matchAll(/(?:^|[^A-Za-z0-9])[A-Za-z]:[\\/][^\s"'`)]*/g)) forbidden.add(match[0].trim());
+  if (forbidden.size > 0) {
+    throw new Error('host bundle contains absolute checkout paths: ' + [...forbidden].slice(0, 5).join(' | '));
+  }
+}
+
+/**
+ * Verifies the artifact against the T7.1 contract before publishing anything.
+ * Returns the sorted list of import specifiers.
+ */
+function gateBundle(text, dependencyNames) {
+  const dependencies = new Set(dependencyNames);
+  const imported = collectImportSpecifiers(text);
+
+  for (const specifier of imported) {
+    if (specifier.startsWith('.') || specifier.startsWith('/') || specifier.startsWith('file:')) {
+      throw new Error('host bundle has a relative/absolute import specifier: ' + JSON.stringify(specifier));
+    }
+    if (specifier.startsWith('@prs/') || specifier.startsWith('@deepseek-ai/')) {
+      throw new Error('host bundle imports a workspace/DSH package: ' + JSON.stringify(specifier));
+    }
+    if (specifier.includes('workspace:')) {
+      throw new Error('host bundle has a workspace: specifier: ' + JSON.stringify(specifier));
+    }
+    if (!dependencies.has(specifier)) {
+      throw new Error('host bundle imports an undeclared external ' + JSON.stringify(specifier) + ' (not in dependencies)');
+    }
+  }
+
+  const expectedImported = [...EXPECTED_IMPORTED].sort();
+  if (JSON.stringify(imported) !== JSON.stringify(expectedImported)) {
+    throw new Error(
+      'host bundle externals changed: expected imports [' + expectedImported.join(', ') + '], got [' + imported.join(', ') + ']',
+    );
+  }
+
+  const assetOnly = dependencyNames.filter((name) => !imported.includes(name)).sort();
+  const expectedAssetOnly = [...EXPECTED_ASSET_ONLY].sort();
+  if (JSON.stringify(assetOnly) !== JSON.stringify(expectedAssetOnly)) {
+    throw new Error(
+      'host bundle asset-only dependencies changed: expected [' + expectedAssetOnly.join(', ') + '], got [' + assetOnly.join(', ') + ']',
+    );
+  }
+  for (const name of assetOnly) {
+    if (!text.includes(name)) {
+      throw new Error('asset-only dependency ' + name + ' is not referenced by a string literal in the bundle');
+    }
+  }
+
+  // Dev-only entry machinery must never leak into the packaged bundle. The
+  // `?v=` cache-buster of index.js is a specific pattern; the host code has a
+  // legitimate `?v=<builtAt>` query in thumbnail URLs, so only the entry's
+  // cache-busting forms are forbidden here.
+  for (const token of ['registerHooks', 'coreSrcRoot', 'state.version', 'searchParams.set(\'v\'', 'searchParams.set("v"']) {
+    if (text.includes(token)) throw new Error('host bundle contains a dev-only entry marker: ' + JSON.stringify(token));
+  }
+  if (/src\/index\.ts\?v=|\?v='\s*\+|\.ts\?v=/.test(text)) throw new Error('host bundle contains the dev entry cache-buster (?v=)');
+
+  assertNoAbsolutePaths(text);
+  return imported;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Publish: atomic, idempotent, retries on Windows sharing errors              */
+/* -------------------------------------------------------------------------- */
+
+const RENAME_ATTEMPTS = 40;
+const RENAME_RETRY_MS = 25;
+const RENAME_RETRY_CODES = ['EPERM', 'EACCES', 'EBUSY'];
+
+/** `true` when `target` already holds exactly `bytes` — an idempotent publish must not touch it. */
+function hasSameContent(target, bytes) {
+  try {
+    if (!existsSync(target)) return false;
+    return readFileSync(target).equals(bytes);
+  } catch {
+    // Unreadable/racing target: fall through to the normal atomic publish.
+    return false;
+  }
+}
+
+/**
+ * Atomic, idempotent publish: identical bytes → no write at all (mtime stays
+ * stable); otherwise a unique temp file in the same directory + rename with
+ * short Windows retries. Returns `true` when the file was written.
+ */
+function publishAtomic(target, bytes) {
+  mkdirSync(dirname(target), { recursive: true });
+  if (hasSameContent(target, bytes)) return false;
+  const tmp = target + '.' + process.pid + '.' + randomBytes(6).toString('hex') + '.tmp';
+  let renameError;
+  let attemptsUsed = 0;
+  try {
+    writeFileSync(tmp, bytes);
+    for (let attempt = 1; attempt <= RENAME_ATTEMPTS; attempt += 1) {
+      try {
+        renameSync(tmp, target);
+        renameError = undefined;
+        attemptsUsed = attempt;
+        break;
+      } catch (error) {
+        renameError = error;
+        attemptsUsed = attempt;
+        const code = error && error.code;
+        if (!RENAME_RETRY_CODES.includes(code)) break;
+        if (attempt < RENAME_ATTEMPTS) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, RENAME_RETRY_MS);
+      }
+    }
+    if (renameError !== undefined) {
+      const code = renameError && renameError.code ? renameError.code : 'unknown';
+      throw new Error(
+        'cannot publish ' +
+          target +
+          ': rename failed after ' +
+          attemptsUsed +
+          ' attempt(s) (' +
+          code +
+          '): ' +
+          (renameError && renameError.message ? renameError.message : String(renameError)),
+        { cause: renameError },
+      );
+    }
+    return true;
+  } catch (error) {
+    try {
+      rmSync(tmp, { force: true });
+    } catch {
+      // best-effort cleanup of the temp file; the build error below matters
+    }
+    throw error;
+  }
+}
+
+/** Removes files/directories in `dist/host` that are not part of the expected composition. */
+function pruneUnexpected(expectedTargets) {
+  const expected = new Set(['index.js', ...expectedTargets]);
+  const walk = (dir, rel) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const target = rel === '' ? entry.name : rel + '/' + entry.name;
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full, target);
+        try {
+          if (readdirSync(full).length === 0) rmSync(full, { recursive: true, force: true });
+        } catch {
+          // a concurrent builder may be pruning the same empty directory
+        }
+        continue;
+      }
+      if (!expected.has(target)) {
+        try {
+          rmSync(full, { force: true });
+        } catch {
+          // a concurrent builder may be pruning the same stale file
+        }
+      }
+    }
+  };
+  walk(hostDir, '');
+}
+
+/* -------------------------------------------------------------------------- */
+/* Build                                                                       */
+/* -------------------------------------------------------------------------- */
+
+async function buildHost() {
+  const { names } = readDependencies();
+
+  await acquireLock();
+  try {
+    // Re-check inputs only after the lock: another builder may have published
+    // while we were waiting, but we still compile from the current sources so a
+    // changed source always wins over a stale artifact.
+    const assets = collectAssets();
+
+    let result;
+    try {
+      result = await build({
+        absWorkingDir: repoRoot,
+        entryPoints: [ENTRY],
+        outfile: 'packages/plugin-dsh/dist/host/index.js',
+        bundle: true,
+        format: 'esm',
+        platform: 'node',
+        target: 'node24',
+        external: names,
+        minify: false,
+        legalComments: 'none',
+        sourcemap: false,
+        charset: 'utf8',
+        write: false,
+        logLevel: 'silent',
+        metafile: true,
+        banner: { js: BANNER },
+      });
+    } catch (error) {
+      const details = error && Array.isArray(error.errors)
+        ? error.errors.map((item) => (item && item.text ? item.text : JSON.stringify(item))).join('; ')
+        : error && error.message
+          ? error.message
+          : String(error);
+      throw new Error('esbuild failed: ' + details, { cause: error });
+    }
+
+    const output = result.outputFiles && result.outputFiles[0];
+    if (!output || typeof output.text !== 'string' || output.text === '') {
+      throw new Error('esbuild returned no host output');
+    }
+    const text = output.text;
+    const bundleBytes = Buffer.from(text, 'utf8');
+
+    // Cross-check the text-level import parse against esbuild's metafile (the
+    // authoritative list of external imports actually emitted).
+    const metaKey = Object.keys(result.metafile.outputs)[0];
+    const metaImports = metaKey === undefined ? [] : result.metafile.outputs[metaKey].imports;
+    const metaExternal = [
+      ...new Set(
+        metaImports
+          .filter((item) => item.external === true && !item.path.startsWith('node:'))
+          .map((item) => item.path),
+      ),
+    ].sort();
+    const parsedImports = gateBundle(text, names);
+    if (JSON.stringify(parsedImports) !== JSON.stringify(metaExternal)) {
+      throw new Error(
+        'host bundle import parse mismatch: text parse [' + parsedImports.join(', ') + '], esbuild metafile [' + metaExternal.join(', ') + ']',
+      );
+    }
+    if (metaImports.some((item) => item.external !== true)) {
+      throw new Error('host bundle metafile reports an unexpected non-external import');
+    }
+
+    if (!text.startsWith(BANNER)) throw new Error('host bundle does not start with the static banner');
+
+    // Publish the bundle and every asset (identical bytes are never rewritten).
+    publishAtomic(bundleFile, bundleBytes);
+    for (const asset of assets) publishAtomic(join(hostDir, asset.target), asset.bytes);
+    pruneUnexpected(assets.map((asset) => asset.target));
+
+    const sha256 = createHash('sha256').update(bundleBytes).digest('hex');
+    console.log(
+      PACKAGE_NAME +
+        ': host/index.js ' +
+        bundleBytes.length +
+        ' байт, deps: ' +
+        names.length +
+        ', assets: ' +
+        assets.length +
+        ', sha256: ' +
+        sha256.slice(0, 16),
+    );
+  } finally {
+    releaseOwnLock();
+  }
+}
+
+try {
+  await buildHost();
+} catch (error) {
+  console.error('build-host: ' + (error && error.message ? error.message : String(error)));
+  process.exitCode = 1;
+}

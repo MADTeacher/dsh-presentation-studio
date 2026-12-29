@@ -1,0 +1,6 @@
+- insert:
+    - id: presentation-studio
+      name: '@madteacher/dsh-presentation-studio'
+      config:
+        decksRoot: '~/Documents/decks'
+        allowErrors: false

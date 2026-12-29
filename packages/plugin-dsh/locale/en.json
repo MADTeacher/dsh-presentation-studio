@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Presentation Studio",
+    "description": "Presentation Studio turns a folder of presentation sources into a live slide deck inside DSH: canvas, code editor, git-backed history and variants, HTML/PDF export and 18 agent tools. Open \"Presentations\" in the DSH sidebar. Requires Chromium (setup-browser for the plugin) and git on PATH; see the plugin details page for more.",
+    "detail": "docs/DETAIL.md"
+  }
+}

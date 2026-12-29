@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "generator": "@prs/core 0.1.0",
+  "id": "mini",
+  "title": "Мини-дека",
+  "theme": "default",
+  "slides": 3,
+  "lint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "slides_detail": [
+    {
+      "id": "a",
+      "index": 0,
+      "file": "slides/01-a.html",
+      "layout": "title",
+      "title": "A",
+      "fragments": 0,
+      "notes": false,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 1
+        },
+        {
+          "id": "sub",
+          "kind": "text",
+          "slot": "subtitle",
+          "chars": 3
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/01.png"
+    },
+    {
+      "id": "b",
+      "index": 1,
+      "file": "slides/02-b.html",
+      "layout": "free",
+      "title": "B",
+      "fragments": 0,
+      "notes": true,
+      "transition": "fade",
+      "elements": [
+        {
+          "id": "p",
+          "kind": "text",
+          "chars": 6
+        },
+        {
+          "id": "group",
+          "kind": "group",
+          "chars": 6
+        },
+        {
+          "id": "code",
+          "kind": "code",
+          "chars": 12
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/02.png"
+    },
+    {
+      "id": "c",
+      "index": 2,
+      "file": "slides/03-c.html",
+      "layout": "steps",
+      "title": "C",
+      "fragments": 3,
+      "notes": false,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 1
+        },
+        {
+          "id": "step-1",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 3
+        },
+        {
+          "id": "step-2",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 3
+        },
+        {
+          "id": "step-3",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 5
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/03.png"
+    }
+  ]
+}

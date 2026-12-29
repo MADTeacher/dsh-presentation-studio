@@ -1,0 +1,28 @@
+---
+id: lru-put
+layout: code-walk
+title: "LRU-кэш: put — обновить, добавить или вытеснить"
+notes: |2-
+  Разбираем put. Первый случай: ключ уже есть в map. Тогда мы не создаём новый узел, а обновляем значение и переносим существующий узел в голову — он стал самым свежим. Второй случай: ключа нет. Создаём Node(key, value), добавляем ссылку в map и вставляем узел сразу после head. После этого проверяем, не превышена ли ёмкость: если len(self.map) > self.cap, берём tail.prev. Благодаря сентинелу tail это всегда реальный узел, а не None, когда кэш переполнен. Удаляем его из списка через _remove и из map по сохранённому в узле ключу. Обратите внимание: old.key нужен именно для удаления из map — если бы в узле не было ключа, пришлось бы искать его перебором. Все ветки работают за O(1) в среднем. Проверьте граничный случай cap = 0: после вставки и проверки только что добавленный узел удаляется, кэш остаётся пустым.
+---
+<h2 data-slot="title" data-id="title">LRU-кэш: <code>put</code> — обновить, добавить или вытеснить</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-python">def put(self, key, value):
+    node = self.map.get(key)
+    if node is not None:
+        node.val = value
+        self._remove(node)
+        self._add_front(node)
+        return
+    node = Node(key, value)
+    self.map[key] = node
+    self._add_front(node)
+    if len(self.map) > self.cap:
+        old = self.tail.prev
+        self._remove(old)
+        del self.map[old.key]</code></pre>
+<ul data-slot="notes" data-id="notes">
+  <li data-id="n1">Ключ есть: обновляем значение и переносим узел в голову.</li>
+  <li data-id="n2">Новый ключ: создаём узел, кладём в <code>map</code> и в голову.</li>
+  <li data-id="n3">Переполнение: <code>tail.prev</code> — самый давний; убираем его из списка и <code>map</code>.</li>
+  <li data-id="n4">Каждый шаг — $O(1)$, циклов и сдвигов нет.</li>
+</ul>

@@ -1,0 +1,21 @@
+---
+id: flowchart
+layout: diagram
+title: Блок-схема решения
+notes: |
+  Пройти схему по стрелкам, связывая её с кодом со слайда 07.
+  Подчеркнуть ветку «интервал пуст» — именно её забывают в самодельных реализациях.
+---
+<h2 data-slot="title" data-id="title">Блок-схема решения</h2>
+<pre class="mermaid" data-slot="diagram" data-id="diagram-main">flowchart LR
+    A["lo = 0,&lt;br/&gt;hi = n−1"] --> B{"lo ≤ hi?"}
+    B -- нет --> Z["вернуть −1"]
+    B -- да --> C["mid =&lt;br/&gt;floor((lo+hi)/2)"]
+    C --> D{"a[mid] == x?"}
+    D -- да --> Y["вернуть mid"]
+    D -- нет --> E{"a[mid] &lt; x?"}
+    E -- да --> F["lo = mid + 1"]
+    E -- нет --> G["hi = mid − 1"]
+    F --> B
+    G --> B</pre>
+<p data-slot="caption" data-id="caption">Цикл сжимает интервал вдвое на каждой итерации</p>

@@ -1,0 +1,80 @@
+---
+id: analysis-toolkit
+layout: free
+title: Algorithm analysis toolkit
+notes: |
+  Show the three cards: notation, recurrences and data structures.
+  Below them, the sequence diagram traces one comparison in binary search.
+  Everything on this slide is positioned by hand with data-locked.
+---
+<style>
+  .panel {
+    background-color: var(--prs-color-code-bg);
+    background-image: url(../assets/grid.svg);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .accent {
+    color: var(--prs-color-accent);
+  }
+  .badge {
+    /* Flow-safe: «Вернуть в поток» drops data-locked + the inline box style, so
+       the badge must shrink to its text instead of becoming a full-width strip
+       over the heading (T4.7b M4). */
+    display: inline-block;
+    width: auto;
+    background: var(--prs-color-accent);
+    color: var(--prs-color-bg);
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+  }
+  /*
+   * Flow-safe position (T4.7b M4): «Вернуть в поток» removes data-locked + the
+   * inline box style, so the badge falls back into normal flow. inline-block +
+   * width:auto keeps it a pill instead of a full-width strip; the flow margins
+   * land it at its designed spot (508, 492) instead of on top of the heading.
+   * Margins apply ONLY while the badge is unlocked: setBox re-locks it
+   * (position:absolute), where left/top must stay exact — no margin offset.
+   */
+  .prs-slide[data-layout="free"] > .badge:not([data-locked="true"]) {
+    position: relative;
+    z-index: 1;
+    margin-left: 412px;
+    margin-top: 396px;
+  }
+</style>
+<h2 data-id="title" data-locked="true" style="left: 96px; top: 64px; width: 1728px; height: 84px">Algorithm analysis toolkit</h2>
+<div data-id="card-notation" class="panel" data-locked="true" style="left: 96px; top: 176px; width: 520px; height: 350px">
+  <h3 data-id="h-notation">Notation</h3>
+  <p data-id="p-notation">Big-O bounds the growth rate of $T(n)$ as $n$ grows.</p>
+  <p data-id="p-notation-classes">Common classes: $O(1)$, $O(\log n)$, $O(n \log n)$.</p>
+</div>
+<div data-id="card-recurrences" class="panel" data-locked="true" style="left: 664px; top: 176px; width: 520px; height: 350px">
+  <h3 data-id="h-recurrences">Recurrences</h3>
+  <p data-id="p-recurrences">A recurrence describes the cost of a recursive call:</p>
+  <p data-id="p-recurrences-formula">$$T(n) = 2T(n/2) + O(n)$$</p>
+</div>
+<div data-id="card-structures" class="panel" data-locked="true" style="left: 1232px; top: 176px; width: 592px; height: 350px">
+  <h3 data-id="h-structures">Data structures</h3>
+  <p data-id="p-structures">The right structure can turn a linear scan into a logarithmic lookup.</p>
+  <p data-id="p-structures-example" class="accent">Sorted array + binary search = $O(\log n)$ lookup.</p>
+</div>
+<!-- Locked elements may overlap: this badge sits across the two locked cards and is not an L003 defect. -->
+<div data-id="badge" class="badge" data-locked="true" style="left: 508px; top: 492px; width: 232px; height: 52px">Invariant first</div>
+<pre class="mermaid" data-id="sequence-diagram" data-locked="true" style="left: 96px; top: 560px; width: 600px; height: 490px">sequenceDiagram
+    participant C as Client
+    participant S as binarySearch
+    C-&gt;&gt;S: search(a, 27)
+    S-&gt;&gt;S: mid = 1, a[1] = 27
+    S--&gt;&gt;C: return 1</pre>
+<div data-id="card-reminder" class="panel" data-locked="true" style="left: 1040px; top: 560px; width: 784px; height: 300px">
+  <h3 data-id="h-reminder">Remember</h3>
+  <ul>
+    <li data-id="r1">State the invariant before the loop.</li>
+    <li data-id="r2">Count the work done on each level.</li>
+    <li data-id="r3">Check the best, worst and average cases.</li>
+  </ul>
+</div>

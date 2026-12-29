@@ -1,0 +1,26 @@
+---
+id: put-get
+layout: code-full
+title: "Цепочки: ядро класса — put и get"
+notes: |2-
+  Это ядро класса ChainedHashTable. Конструктор создаёт m пустых списков — по одному на бакет. _idx переиспользует bucket_index из предыдущего примера. put: сначала ищем ключ в цепочке; если он уже есть, обновляем значение на месте (важно: не добавляем дубликат); если нет — append в конец. get: идём по цепочке и возвращаем значение первого совпавшего ключа, иначе None. Обратите внимание на аннотации: list[...] и int | None требуют Python 3.9+ и 3.10+ соответственно; на старых версиях используют typing.List и Optional. Оба метода в среднем просматривают O(1 + α) узлов, но в худшем случае, когда все ключи в одной цепочке, — O(n).
+---
+<h2 data-slot="title" data-id="title">Цепочки: ядро класса — put и get</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-python">class ChainedHashTable:
+    def __init__(self, m: int = 8):
+        self.m = m
+        self.buckets: list[list[tuple[str, int]]] = [[] for _ in range(m)]
+    def _idx(self, key: str) -> int:
+        return bucket_index(key, self.m)
+    def put(self, key: str, value: int):
+        chain = self.buckets[self._idx(key)]
+        for i, (k, _) in enumerate(chain):
+            if k == key:
+                chain[i] = (key, value)  # обновляем
+                return
+        chain.append((key, value))  # новый ключ — в конец
+    def get(self, key: str) -> int | None:
+        for k, value in self.buckets[self._idx(key)]:
+            if k == key:
+                return value
+        return None</code></pre>

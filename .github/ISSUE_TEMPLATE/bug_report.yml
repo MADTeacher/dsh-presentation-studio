@@ -1,0 +1,77 @@
+name: Ошибка
+description: Сообщить о воспроизводимой проблеме в плагине или сборке
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт. Не прикладывайте токены, пароли, персональные пути и содержимое реальных дек. Уязвимости отправляйте приватно по правилам SECURITY.md.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что произошло
+      description: Кратко опишите проблему и её влияние.
+      placeholder: Например, после установки tarball страница «Презентации» не открывается.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      description: Последовательность действий, которая стабильно приводит к проблеме.
+      placeholder: |
+        1. Открыть ...
+        2. Нажать ...
+        3. Увидеть ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемый и фактический результат
+      description: Что должно было произойти и что произошло на самом деле.
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Версия плагина
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: Версия DSH
+      placeholder: 0.4.0-rc.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Операционная система
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - macOS
+        - Другая
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи и дополнительный контекст
+      description: Только минимальный фрагмент без секретов и персональных данных. Можно приложить скриншот.
+      render: shell
+    validations:
+      required: false

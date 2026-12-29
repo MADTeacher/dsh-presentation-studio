@@ -1,0 +1,31 @@
+id: summary
+name: Итоги
+purpose: Ключевые выводы и следующий шаг
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: points
+    required: true
+    kinds: [list, group, text]
+  - id: next
+    required: false
+    kinds: [heading, text, list, group]
+constraints:
+  maxItems: 5
+template: |
+  <h2 data-slot="title" data-id="title">Итоги</h2>
+  <ul data-slot="points" data-id="points">
+    <li data-id="s1">Первый вывод</li>
+    <li data-id="s2">Второй вывод</li>
+    <li data-id="s3">Третий вывод</li>
+  </ul>
+  <p data-slot="next" data-id="next">Следующий шаг: применить на практике</p>
+example: |
+  <h2 data-slot="title" data-id="title">Итоги</h2>
+  <ul data-slot="points" data-id="points">
+    <li data-id="s1">Бинарный поиск работает за O(log n)</li>
+    <li data-id="s2">Нужен отсортированный массив</li>
+    <li data-id="s3">Инвариант упрощает доказательство</li>
+  </ul>
+  <p data-slot="next" data-id="next">Дальше: разберём деревья поиска</p>

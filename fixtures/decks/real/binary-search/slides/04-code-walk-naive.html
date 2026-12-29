@@ -1,0 +1,22 @@
+---
+id: naive-search
+layout: code-walk
+title: Наивный поиск — O(n)
+notes: |
+  Пройти код построчно; попросить оценить число сравнений для массива из миллиона элементов.
+  Вывод: даже на отсортированном массиве линейный скан не использует информацию о порядке.
+---
+<h2 data-slot="title" data-id="title">Наивный поиск — O(n)</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-ts">function naiveSearch(a: number[], x: number) {
+  for (let i = 0; i &lt; a.length; i++) {
+    if (a[i] === x) {
+      return i;   // нашли — возвращаем индекс
+    }
+  }
+  return -1;      // не нашли
+}</code></pre>
+<ul data-slot="notes" data-id="list-notes">
+  <li data-id="n1">Худший случай: $n$ сравнений, для $n = 10^6$ это миллион шагов</li>
+  <li data-id="n2">Массив отсортирован, но алгоритм это никак не использует</li>
+  <li data-id="n3">Идея улучшения: сравнить с серединой и отбросить половину</li>
+</ul>

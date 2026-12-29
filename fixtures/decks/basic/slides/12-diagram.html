@@ -1,0 +1,18 @@
+---
+id: merge-sort-flow
+layout: diagram
+title: Merge sort flow
+notes: |
+  Follow the flow from the root call down to the single-element lists and back up.
+  Remind the audience that each merge combines two already sorted runs.
+---
+<h2 data-slot="title" data-id="title">Merge sort flow</h2>
+<pre class="mermaid" data-slot="diagram" data-id="flow-diagram">flowchart LR
+    A["Input: 38, 27, 43, 3"] --&gt; B["Split into halves"]
+    B --&gt; C["Left: 38, 27"]
+    B --&gt; D["Right: 43, 3"]
+    C --&gt; E["Sorted: 27, 38"]
+    D --&gt; F["Sorted: 3, 43"]
+    E --&gt; G["Merge: 3, 27, 38, 43"]
+    F --&gt; G</pre>
+<p data-slot="caption" data-id="caption">Each level merges two sorted runs into one</p>

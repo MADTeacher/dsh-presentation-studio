@@ -1,0 +1,42 @@
+id: two-col
+name: Две колонки
+purpose: Два смысловых блока рядом
+slots:
+  - id: title
+    required: true
+    kinds: [heading]
+  - id: left
+    required: true
+    multiple: true
+    kinds: [heading, text, list, code, image, table, diagram, quote, group]
+  - id: right
+    required: true
+    multiple: true
+    kinds: [heading, text, list, code, image, table, diagram, quote, group]
+constraints: {}
+template: |
+  <h2 data-slot="title" data-id="title">Заголовок слайда</h2>
+  <div data-slot="left" data-id="left">
+    <h3>Левая колонка</h3>
+    <p>Текст левой колонки</p>
+  </div>
+  <div data-slot="right" data-id="right">
+    <h3>Правая колонка</h3>
+    <p>Текст правой колонки</p>
+  </div>
+example: |
+  <h2 data-slot="title" data-id="title">Массив или связный список</h2>
+  <div data-slot="left" data-id="left">
+    <h3>Массив</h3>
+    <ul>
+      <li data-id="left-1">Произвольный доступ за O(1)</li>
+      <li data-id="left-2">Компактно хранится в памяти</li>
+    </ul>
+  </div>
+  <div data-slot="right" data-id="right">
+    <h3>Связный список</h3>
+    <ul>
+      <li data-id="right-1">Вставка за O(1)</li>
+      <li data-id="right-2">Доступ к элементу за O(n)</li>
+    </ul>
+  </div>

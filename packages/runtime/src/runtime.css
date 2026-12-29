@@ -1,0 +1,104 @@
+/*
+ * Presentation Studio — CSS bridge to reveal.js (generated export asset).
+ *
+ * Only `.reveal …` selectors live here. Theme values come from the `--prs-*` tokens
+ * (ADR-06) defined on `.prs-slide`; the export puts that class on `.reveal`, so
+ * every token is inherited by the sections. No literal colours, no slide styles —
+ * those are in base.css / layouts.css. reveal.js `--r-*` variables are not used.
+ */
+
+/* Page: only the background, everything else belongs to the deck theme. */
+html,
+body {
+  background: var(--prs-color-bg);
+}
+
+.reveal {
+  font-family: var(--prs-font-text);
+  line-height: var(--prs-line-height);
+  color: var(--prs-color-fg);
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  font-family: var(--prs-font-heading);
+  font-weight: var(--prs-weight-heading);
+  /* reveal themes force uppercase and tracking; our tokens decide, so reset. */
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.reveal pre,
+.reveal code,
+.reveal kbd {
+  font-family: var(--prs-font-code);
+}
+
+.reveal a {
+  color: var(--prs-color-accent);
+}
+
+/* Fixed 1920×1080 canvas: without this a section is only as tall as its content
+   (SPIKE-04 §5); together with `center: false` the section fills the canvas. */
+.reveal .slides > section {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* `data-transition="none"`: reveal removes the transform but keeps the duration. */
+.reveal .slides > section[data-transition='none'],
+.reveal .slides > section[data-transition='none'].past,
+.reveal .slides > section[data-transition='none'].present,
+.reveal .slides > section[data-transition='none'].future {
+  transition: none;
+}
+
+/* Speaker notes are rendered by the notes plugin in its own window. */
+.reveal .slides > section .notes {
+  display: none;
+}
+
+/* Controls, progress bar and slide number follow the deck palette. */
+.reveal .controls {
+  color: var(--prs-color-muted);
+}
+
+.reveal .controls button {
+  color: var(--prs-color-muted);
+}
+
+.reveal .controls button:hover,
+.reveal .controls button:focus {
+  color: var(--prs-color-accent);
+}
+
+.reveal .progress span {
+  background: var(--prs-color-accent);
+}
+
+.reveal .slide-number,
+.reveal .slide-number a {
+  color: var(--prs-color-muted);
+  background: transparent;
+}
+
+/* T1.10 M1: reveal.js sets `display: block` inline on every section (its `display`
+   config) and `display: none` in its CSS for non-present sections; that beats the
+   layouts.css flow rules (0,2,0), so the export would lose grid/flex geometry.
+   `!important` beats the inline style, for present/past/future alike, so geometry
+   does not jump on slide switch. `@media screen` keeps reveal's print-pdf layout. */
+@media screen {
+  .reveal .slides > section.prs-slide[data-layout='steps'] {
+    display: grid !important;
+  }
+
+  .reveal .slides > section.prs-slide[data-layout='quote'],
+  .reveal .slides > section.prs-slide[data-layout='summary'] {
+    display: flex !important;
+    flex-direction: column;
+  }
+}

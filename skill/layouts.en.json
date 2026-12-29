@@ -1,0 +1,17 @@
+{
+  "title": "Title slide",
+  "section": "Section divider",
+  "bullets": "Bulleted list",
+  "two-col": "Two columns",
+  "code-walk": "Code + notes",
+  "code-full": "Full code",
+  "image-focus": "Large image",
+  "image-side": "Image + text",
+  "table": "Data table",
+  "comparison": "Comparison",
+  "steps": "Steps",
+  "diagram": "Diagram",
+  "quote": "Quote",
+  "summary": "Summary",
+  "free": "Free-form"
+}

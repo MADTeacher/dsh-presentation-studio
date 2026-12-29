@@ -1,0 +1,18 @@
+---
+id: two-col-dnd
+layout: two-col
+title: "DnD: две колонки"
+---
+<h2 data-slot="title" data-id="title">DnD: две колонки</h2>
+<div data-slot="left" data-id="left">
+  <h3>Левая колонка</h3>
+  <p>Группа left — контейнер слота.</p>
+</div>
+<h3 data-slot="left" data-id="lh" style="margin-top: 200px">Заголовок левой колонки</h3>
+<p data-slot="left" data-id="l1" style="margin-top: 300px">Блок l1 остаётся в левой колонке.</p>
+<p data-slot="left" data-id="l2" style="margin-top: 420px">Блок l2 — перетащите его в правую колонку.</p>
+<div data-slot="right" data-id="right">
+  <h3>Правая колонка</h3>
+  <p>Группа right — контейнер слота.</p>
+</div>
+<p data-slot="right" data-id="r1" style="margin-top: 300px">Блок r1 уже в правой колонке.</p>

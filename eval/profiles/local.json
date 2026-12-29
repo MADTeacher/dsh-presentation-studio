@@ -1,0 +1,20 @@
+{
+  "_comment": "T6.1 eval local profile. The LAN endpoint of a local Lemonade host lives here (config), not in eval/lib/*.mjs. Overrides: EVAL_LOCAL_BASEURL, EVAL_LOCAL_MODEL (also EVAL_LOCAL_TIMEOUT_MS / EVAL_LOCAL_TASK_TIMEOUT_MS / EVAL_LOCAL_TEMPERATURE / EVAL_LOCAL_MAX_TOKENS / EVAL_LOCAL_REASONING_EFFORT / EVAL_LOCAL_MAX_TURNS).",
+  "version": 1,
+  "profile": "local",
+  "description": "Lemonade (OpenAI-compatible chat completions), model Qwen4-35B-A3B-Gufo; single model at a time -> par=1.",
+  "baseUrl": "http://192.0.2.25:13305/v1",
+  "model": "Qwen4-35B-A3B-Gufo",
+  "apiKeyEnv": null,
+  "par": 1,
+  "requestTimeoutMs": 420000,
+  "taskTimeoutMs": 2400000,
+  "retry": 1,
+  "retryDelayMs": 3000,
+  "temperature": 0.2,
+  "maxTokens": 8192,
+  "reasoningEffort": "low",
+  "maxTurns": 100,
+  "maxNudges": 2,
+  "pauseMs": 0
+}

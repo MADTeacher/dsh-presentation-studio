@@ -1,0 +1,228 @@
+/*
+ * base.css — базовые стили слайда (ADR-06 §2). Только `var(--prs-*)`: литеральные
+ * цвета и px запрещены тестом; исключены лишь `1920px/1080px` холста у `.prs-slide`
+ * и `0`. Слоты раскладок — в layouts.css.
+ */
+.prs-slide {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 1920px;
+  height: 1080px;
+  padding: var(--prs-space-slide);
+  background: var(--prs-color-bg);
+  color: var(--prs-color-fg);
+  font-family: var(--prs-font-text);
+  font-size: var(--prs-size-body);
+  line-height: var(--prs-line-height);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+.prs-slide *,
+.prs-slide *::before,
+.prs-slide *::after {
+  box-sizing: inherit;
+}
+
+/* Ручная позиция (ADR-04): инлайн `left/top/width/height` в px холста. */
+.prs-slide [data-locked="true"] {
+  position: absolute;
+}
+
+/* Заголовки */
+.prs-slide h1,
+.prs-slide h2,
+.prs-slide h3,
+.prs-slide h4,
+.prs-slide h5,
+.prs-slide h6 {
+  font-family: var(--prs-font-heading);
+  font-weight: var(--prs-weight-heading);
+  line-height: var(--prs-line-height);
+  margin: 0 0 var(--prs-space-title) 0;
+}
+.prs-slide h1 { font-size: var(--prs-size-h1); }
+.prs-slide h2 { font-size: var(--prs-size-h2); }
+.prs-slide h3 { font-size: var(--prs-size-h3); }
+.prs-slide h4,
+.prs-slide h5,
+.prs-slide h6 { font-size: var(--prs-size-body); }
+
+/* Текст */
+.prs-slide p {
+  margin: 0 0 var(--prs-space-element) 0;
+}
+.prs-slide p:last-child {
+  margin-bottom: 0;
+}
+.prs-slide strong,
+.prs-slide b {
+  font-weight: var(--prs-weight-heading);
+}
+.prs-slide em,
+.prs-slide i {
+  font-style: italic;
+}
+.prs-slide small {
+  font-size: var(--prs-size-small);
+}
+.prs-slide mark {
+  background: var(--prs-color-table-header-bg);
+  color: var(--prs-color-fg);
+}
+.prs-slide hr {
+  border: 0;
+  border-top: var(--prs-table-border-width) solid var(--prs-color-border);
+  margin: var(--prs-space-element) 0;
+}
+.prs-slide a {
+  color: var(--prs-color-accent);
+  text-decoration: underline;
+}
+
+/* Списки */
+.prs-slide ul,
+.prs-slide ol {
+  margin: 0;
+  padding-left: calc(var(--prs-size-body) * 2);
+}
+.prs-slide li {
+  margin: 0 0 var(--prs-space-element) 0;
+}
+.prs-slide li:last-child {
+  margin-bottom: 0;
+}
+.prs-slide li::marker {
+  color: var(--prs-color-accent);
+}
+
+/* Строчный код (T3.7): 0.9em от окружающего текста (28.8px в body, 25.2px в
+   таблице, 0.9em заголовка) вместо фиксированных 26px (0.81em body / 0.46em
+   h2). Горизонтальные отступы симметричны и уменьшены с 8px до 4px — перед
+   запятой/точкой после <code> больше нет лишнего «зазора»; vertical-align:
+   baseline, как у обычного текста. line-height: 1.2 + padding 3px 4px не
+   раздувают строку: без line-height < 1.4 и с прежними 4px сверху/снизу
+   строчный код поднимал line box на 1px (scrollHeight 46 > clientHeight 45
+   у li/p с <code> → L002); проверено Chromium на real/basic/cyrillic. */
+.prs-slide code,
+.prs-slide kbd {
+  font-family: var(--prs-font-code);
+  font-size: 0.9em;
+  line-height: 1.2;
+  background: var(--prs-color-code-bg);
+  border-radius: calc(var(--prs-code-radius) / 2);
+  padding: calc(var(--prs-code-padding) / 8) calc(var(--prs-code-padding) / 6);
+  vertical-align: baseline;
+}
+.prs-slide pre code,
+.prs-slide pre kbd {
+  font-size: inherit;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* Блоки кода (Shiki добавляет `pre.shiki` с инлайн-цветами темы) */
+.prs-slide pre {
+  margin: 0;
+  font-family: var(--prs-font-code);
+  font-size: var(--prs-size-code);
+  line-height: var(--prs-line-height-code);
+  background: var(--prs-color-code-bg);
+  border: var(--prs-table-border-width) solid var(--prs-color-border);
+  border-radius: var(--prs-code-radius);
+  padding: var(--prs-code-padding);
+  overflow: auto;
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* Таблицы */
+.prs-slide table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--prs-size-table);
+}
+.prs-slide th,
+.prs-slide td {
+  border: var(--prs-table-border-width) solid var(--prs-color-border);
+  padding: var(--prs-table-cell-pad-y) var(--prs-table-cell-pad-x);
+  text-align: left;
+  /* T3.7: текст по центру ячейки; строки таблицы — по контенту (layouts.css:
+     height: auto у table), а не 95–165px растяжения на высоту слота.
+     Числовые колонки вправо не выравниваем: в каталоге/разметке нет признака
+     «числовая колонка», а text-align по содержимому давал бы ложные срабатывания. */
+  vertical-align: middle;
+}
+.prs-slide th {
+  background: var(--prs-color-table-header-bg);
+  font-weight: var(--prs-weight-heading);
+}
+
+/* Цитаты */
+.prs-slide blockquote {
+  margin: 0;
+  padding: 0 0 0 calc(var(--prs-space-element) * 2);
+  border-left: calc(var(--prs-table-border-width) * 4) solid var(--prs-color-quote-border);
+  font-style: normal;
+}
+
+/* Изображения */
+.prs-slide img {
+  display: block;
+  max-width: 100%;
+}
+.prs-slide figure {
+  margin: 0;
+}
+.prs-slide figcaption {
+  font-size: var(--prs-size-caption);
+  color: var(--prs-color-muted);
+  margin-top: var(--prs-space-element);
+}
+
+/* Схемы Mermaid: SVG инлайн, растянут по обёртке */
+.prs-slide .prs-diagram {
+  margin: 0;
+}
+.prs-slide .prs-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none !important;
+}
+
+/*
+ * Формулы KaTeX (CSS самой библиотеки подключается рендером). m8: шрифт и
+ * масштаб inline-формулы — из токенов; селектор с `.prs-slide` специфичнее
+ * `.katex`/`.katex-display > .katex` из katex.min.css, поэтому токены
+ * перекрывают `font: … 1.21em KaTeX_Main` библиотеки независимо от порядка слоёв.
+ * T3.7: базовый размер — относительно окружающего текста (100% ×
+ * --prs-math-scale-inline): в p/li 32px, в td 28px, в caption 28px, а не
+ * всегда 32px. В заголовках формула равна кеглю и цвету заголовка (ниже):
+ * h2 56px, а не 32px; --prs-math-scale-inline на заголовки не влияет.
+ */
+.prs-slide .katex,
+.prs-slide .katex-display > .katex {
+  color: var(--prs-math-color);
+  font-family: var(--prs-font-math);
+  font-size: calc(100% * var(--prs-math-scale-inline));
+}
+.prs-slide h1 .katex,
+.prs-slide h2 .katex,
+.prs-slide h3 .katex,
+.prs-slide h4 .katex,
+.prs-slide h5 .katex,
+.prs-slide h6 .katex,
+.prs-slide h1 .katex-display > .katex,
+.prs-slide h2 .katex-display > .katex,
+.prs-slide h3 .katex-display > .katex,
+.prs-slide h4 .katex-display > .katex,
+.prs-slide h5 .katex-display > .katex,
+.prs-slide h6 .katex-display > .katex {
+  font-size: inherit;
+  color: inherit;
+}
+.prs-slide .katex-display {
+  margin: var(--prs-space-element) 0;
+}

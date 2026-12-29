@@ -1,0 +1,23 @@
+<section class="prs-slide" data-id="iteration-vs-recursion" data-layout="comparison">
+<h2 data-slot="title" data-id="title">Iteration versus recursion</h2>
+<div data-slot="left" data-id="left">
+  <h3>Iteration</h3>
+  <ul>
+    <li data-id="left-1">One loop and constant extra memory</li>
+    <li data-id="left-2">No call stack overhead</li>
+    <li data-id="left-3">Invariant is checked on every step</li>
+  </ul>
+</div>
+<div data-slot="right" data-id="right">
+  <h3>Recursion</h3>
+  <ul>
+    <li data-id="right-1">Mirrors the mathematical definition</li>
+    <li data-id="right-2">Needs a clear base case</li>
+    <li data-id="right-3">Depth is logarithmic for halving</li>
+  </ul>
+</div>
+<aside class="notes">
+Both columns solve the same problem. Ask which one the audience would choose for binary search.
+Mention that the recursive version is easier to prove correct, while the loop avoids call overhead.
+</aside>
+</section>

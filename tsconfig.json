@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "files": ["./playwright.config.ts", "./vitest.config.ts"],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/runtime" },
+    { "path": "./packages/plugin-dsh" },
+    { "path": "./packages/cli" },
+    { "path": "./packages/verify" }
+  ]
+}

@@ -1,0 +1,16 @@
+# Deterministic line endings across machines (SPEC §17 snapshots): text is normalized to LF
+# in the repository, binaries are never touched.
+* text=auto eol=lf
+
+*.png binary
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.webp binary
+*.ico binary
+*.zip binary

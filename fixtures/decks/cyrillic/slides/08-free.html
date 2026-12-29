@@ -1,0 +1,31 @@
+---
+id: takeaways
+layout: free
+title: Что запомнить
+notes: |
+  Итоговый слайд с ручной вёрсткой: слева — четыре тезиса, справа — домашнее задание.
+  Спросить, какой из тезисов дался тяжелее всего.
+---
+<style>
+  .prs-slide [data-id="card-homework"] {
+    background: var(--prs-color-code-bg);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .prs-slide [data-id="h-homework"] {
+    color: var(--prs-color-accent);
+  }
+</style>
+<h2 data-id="title" data-locked="true" style="left: 96px; top: 64px; width: 1728px; height: 84px">Что запомнить</h2>
+<ul data-id="points" data-locked="true" style="left: 96px; top: 196px; width: 860px; height: 560px">
+  <li data-id="p1">Инвариант: ответ всегда внутри <code>[lo, hi]</code></li>
+  <li data-id="p2">Каждый шаг делит интервал пополам: $O(\log n)$</li>
+  <li data-id="p3">Границы согласованы со сдвигами: <code>&lt;=</code> и <code>mid ± 1</code></li>
+  <li data-id="p4">Прогнать крайние случаи: пустой массив, повторы, один элемент</li>
+</ul>
+<div data-id="card-homework" data-locked="true" style="left: 1040px; top: 196px; width: 784px; height: 560px">
+  <h3 data-id="h-homework">Домашнее задание</h3>
+  <p data-id="hw1">1. Реализовать <code>lower_bound</code> на полуинтервале <code>[lo, hi)</code>.</p>
+  <p data-id="hw2">2. Найти первый и последний индекс <code>x</code> в массиве с повторами за $O(\log n)$.</p>
+  <p data-id="hw3">3. Бонус: целочисленный квадратный корень бинарным поиском по ответу.</p>
+</div>

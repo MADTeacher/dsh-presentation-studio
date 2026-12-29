@@ -1,0 +1,27 @@
+---
+id: binary-search-code
+layout: code-walk
+title: Binary search in TypeScript
+notes: |
+  Trace the loop on a short sorted array. The invariant is the key idea: the answer is always inside [lo, hi].
+  Point out that each iteration halves the interval, which gives the logarithmic bound.
+---
+<h2 data-slot="title" data-id="title">Binary search in TypeScript</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-ts">function binarySearch(a: number[], x: number) {
+  let lo = 0;
+  let hi = a.length - 1;
+
+  while (lo &lt;= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (a[mid] === x) return mid;
+    if (a[mid] &lt; x) lo = mid + 1;
+    else hi = mid - 1;
+  }
+
+  return -1;
+}</code></pre>
+<ul data-slot="notes" data-id="notes">
+  <li data-id="n1">Invariant: the answer lies inside [lo, hi]</li>
+  <li data-id="n2">Each comparison discards half of the candidates</li>
+  <li data-id="n3">The loop stops when the interval becomes empty</li>
+</ul>

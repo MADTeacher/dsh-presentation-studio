@@ -1,0 +1,17 @@
+id: quote
+name: Цитата, вывод
+purpose: Ёмкая цитата или вывод
+slots:
+  - id: text
+    required: true
+    kinds: [quote, text]
+  - id: author
+    required: false
+    kinds: [text]
+constraints: {}
+template: |
+  <blockquote data-slot="text" data-id="quote">Цитата, которая задаёт тон всему выступлению.</blockquote>
+  <p data-slot="author" data-id="author">— Автор цитаты</p>
+example: |
+  <blockquote data-slot="text" data-id="quote">Простота — необходимое условие надёжности.</blockquote>
+  <p data-slot="author" data-id="author">— Девиз инженера</p>

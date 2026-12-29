@@ -1,0 +1,540 @@
+{
+  "format": 1,
+  "generator": "@prs/core 0.1.0",
+  "id": "algorithms-intro",
+  "title": "Introduction to Algorithms",
+  "theme": "default",
+  "slides": 15,
+  "lint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "slides_detail": [
+    {
+      "id": "title",
+      "index": 0,
+      "file": "slides/01-title.html",
+      "layout": "title",
+      "title": "Introduction to Algorithms",
+      "fragments": 0,
+      "notes": true,
+      "transition": "fade",
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 26
+        },
+        {
+          "id": "subtitle",
+          "kind": "text",
+          "slot": "subtitle",
+          "chars": 44
+        },
+        {
+          "id": "meta",
+          "kind": "text",
+          "slot": "meta",
+          "chars": 32
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/01.png"
+    },
+    {
+      "id": "foundations",
+      "index": 1,
+      "file": "slides/02-section.html",
+      "layout": "section",
+      "title": "Foundations",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "number",
+          "kind": "text",
+          "slot": "number",
+          "chars": 2
+        },
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 11
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/02.png"
+    },
+    {
+      "id": "why-algorithms",
+      "index": 2,
+      "file": "slides/03-bullets.html",
+      "layout": "bullets",
+      "title": "Why algorithms matter",
+      "fragments": 0,
+      "notes": true,
+      "transition": "fade",
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 21
+        },
+        {
+          "id": "bullets",
+          "kind": "list",
+          "slot": "bullets",
+          "chars": 258
+        },
+        {
+          "id": "b1",
+          "kind": "list-item",
+          "chars": 54
+        },
+        {
+          "id": "b2",
+          "kind": "list-item",
+          "chars": 47
+        },
+        {
+          "id": "b3",
+          "kind": "list-item",
+          "chars": 42
+        },
+        {
+          "id": "b4",
+          "kind": "list-item",
+          "chars": 51
+        },
+        {
+          "id": "b5",
+          "kind": "list-item",
+          "chars": 48
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/03.png"
+    },
+    {
+      "id": "divide-and-conquer",
+      "index": 3,
+      "file": "slides/04-two-col.html",
+      "layout": "two-col",
+      "title": "Divide and conquer",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 18
+        },
+        {
+          "id": "left",
+          "kind": "group",
+          "slot": "left",
+          "chars": 141
+        },
+        {
+          "id": "right",
+          "kind": "group",
+          "slot": "right",
+          "chars": 154
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/04.png"
+    },
+    {
+      "id": "binary-search-code",
+      "index": 4,
+      "file": "slides/05-code-walk.html",
+      "layout": "code-walk",
+      "title": "Binary search in TypeScript",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 27
+        },
+        {
+          "id": "code-main",
+          "kind": "code",
+          "slot": "code",
+          "chars": 262
+        },
+        {
+          "id": "notes",
+          "kind": "list",
+          "slot": "notes",
+          "chars": 145
+        },
+        {
+          "id": "n1",
+          "kind": "list-item",
+          "chars": 42
+        },
+        {
+          "id": "n2",
+          "kind": "list-item",
+          "chars": 47
+        },
+        {
+          "id": "n3",
+          "kind": "list-item",
+          "chars": 46
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/05.png"
+    },
+    {
+      "id": "merge-sort-python",
+      "index": 5,
+      "file": "slides/06-code-full.html",
+      "layout": "code-full",
+      "title": "Merge sort in Python",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 20
+        },
+        {
+          "id": "code-main",
+          "kind": "code",
+          "slot": "code",
+          "chars": 449
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/06.png"
+    },
+    {
+      "id": "growth-rates",
+      "index": 6,
+      "file": "slides/07-image-focus.html",
+      "layout": "image-focus",
+      "title": "Growth rates at a glance",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 24
+        },
+        {
+          "id": "image",
+          "kind": "image",
+          "slot": "image",
+          "chars": 0
+        },
+        {
+          "id": "caption",
+          "kind": "text",
+          "slot": "caption",
+          "chars": 47
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/07.png"
+    },
+    {
+      "id": "choosing-a-sort",
+      "index": 7,
+      "file": "slides/08-image-side.html",
+      "layout": "image-side",
+      "title": "Choosing a sorting algorithm",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 28
+        },
+        {
+          "id": "image",
+          "kind": "image",
+          "slot": "image",
+          "chars": 0
+        },
+        {
+          "id": "text",
+          "kind": "group",
+          "slot": "text",
+          "chars": 336
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/08.png"
+    },
+    {
+      "id": "operations-table",
+      "index": 8,
+      "file": "slides/09-table.html",
+      "layout": "table",
+      "title": "Running times of common operations",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 34
+        },
+        {
+          "id": "table",
+          "kind": "table",
+          "slot": "table",
+          "chars": 269
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/09.png"
+    },
+    {
+      "id": "iteration-vs-recursion",
+      "index": 9,
+      "file": "slides/10-comparison.html",
+      "layout": "comparison",
+      "title": "Iteration versus recursion",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 26
+        },
+        {
+          "id": "left",
+          "kind": "group",
+          "slot": "left",
+          "chars": 124
+        },
+        {
+          "id": "right",
+          "kind": "group",
+          "slot": "right",
+          "chars": 124
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/10.png"
+    },
+    {
+      "id": "merge-sort-steps",
+      "index": 10,
+      "file": "slides/11-steps.html",
+      "layout": "steps",
+      "title": "Merge sort step by step",
+      "fragments": 4,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 23
+        },
+        {
+          "id": "step-1",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 58
+        },
+        {
+          "id": "step-2",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 64
+        },
+        {
+          "id": "step-3",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 51
+        },
+        {
+          "id": "step-4",
+          "kind": "group",
+          "slot": "steps",
+          "chars": 58
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/11.png"
+    },
+    {
+      "id": "merge-sort-flow",
+      "index": 11,
+      "file": "slides/12-diagram.html",
+      "layout": "diagram",
+      "title": "Merge sort flow",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 15
+        },
+        {
+          "id": "flow-diagram",
+          "kind": "diagram",
+          "slot": "diagram",
+          "chars": 232
+        },
+        {
+          "id": "caption",
+          "kind": "text",
+          "slot": "caption",
+          "chars": 42
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/12.png"
+    },
+    {
+      "id": "knuth-quote",
+      "index": 12,
+      "file": "slides/13-quote.html",
+      "layout": "quote",
+      "title": "On programs and algorithms",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "quote",
+          "kind": "quote",
+          "slot": "text",
+          "chars": 87
+        },
+        {
+          "id": "author",
+          "kind": "text",
+          "slot": "author",
+          "chars": 17
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/13.png"
+    },
+    {
+      "id": "summary",
+      "index": 13,
+      "file": "slides/14-summary.html",
+      "layout": "summary",
+      "title": "Key takeaways",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "slot": "title",
+          "chars": 13
+        },
+        {
+          "id": "points",
+          "kind": "list",
+          "slot": "points",
+          "chars": 188
+        },
+        {
+          "id": "s1",
+          "kind": "list-item",
+          "chars": 36
+        },
+        {
+          "id": "s2",
+          "kind": "list-item",
+          "chars": 37
+        },
+        {
+          "id": "s3",
+          "kind": "list-item",
+          "chars": 50
+        },
+        {
+          "id": "s4",
+          "kind": "list-item",
+          "chars": 52
+        },
+        {
+          "id": "next",
+          "kind": "text",
+          "slot": "next",
+          "chars": 40
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/14.png"
+    },
+    {
+      "id": "analysis-toolkit",
+      "index": 14,
+      "file": "slides/15-free.html",
+      "layout": "free",
+      "title": "Algorithm analysis toolkit",
+      "fragments": 0,
+      "notes": true,
+      "elements": [
+        {
+          "id": "title",
+          "kind": "heading",
+          "chars": 26
+        },
+        {
+          "id": "card-notation",
+          "kind": "group",
+          "chars": 121
+        },
+        {
+          "id": "card-recurrences",
+          "kind": "group",
+          "chars": 98
+        },
+        {
+          "id": "card-structures",
+          "kind": "group",
+          "chars": 144
+        },
+        {
+          "id": "badge",
+          "kind": "text",
+          "chars": 15
+        },
+        {
+          "id": "sequence-diagram",
+          "kind": "diagram",
+          "chars": 153
+        },
+        {
+          "id": "card-reminder",
+          "kind": "group",
+          "chars": 143
+        }
+      ],
+      "lint": [],
+      "thumb": "thumbnails/15.png"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+/*
+ * Базовый бандл темы `default` — 38 токенов ADR-06 на `.prs-slide`: корень слайда
+ * в статичном рендере; в экспорте `assets/theme.css` объявляет токены на
+ * `:root, .reveal, .prs-slide` (EXPORT_TOKEN_SELECTOR; ADR-06 §4: `.reveal, .prs-slide`)
+ * — они доступны секциям по наследованию и странице; `:root` из `tokens.css` деки
+ * нормализуется в `.prs-slide` при рендере.
+ * Единственный файл, где встречаются литеральные значения: base.css и layouts.css
+ * написаны только на `var(--prs-*)` (проверяется тестом).
+ * `--prs-code-theme` и `--prs-mermaid-theme` — не CSS-значения: их читает компилятор.
+ */
+.prs-slide {
+  /* Шрифты */
+  --prs-font-text: "Inter", "Segoe UI", system-ui, sans-serif;
+  --prs-font-heading: var(--prs-font-text);
+  --prs-font-code: "JetBrains Mono", Consolas, monospace;
+  --prs-font-math: KaTeX_Main, "Times New Roman", serif;
+
+  /* Размеры (px на холсте 1920×1080) */
+  --prs-size-h1: 72px;
+  --prs-size-h2: 56px;
+  --prs-size-h3: 40px;
+  --prs-size-body: 32px;
+  --prs-size-small: 24px;
+  /* T3.7: подписи под схемами/таблицами и атрибуция цитаты — 28px (18.7px
+     в PNG 1280×720): --prs-size-small (24px → 16px) для проектора мал. */
+  --prs-size-caption: 28px;
+  --prs-size-code: 26px;
+  --prs-size-table: 28px;
+  --prs-line-height: 1.4;
+  --prs-line-height-code: 1.5;
+  --prs-weight-heading: 700;
+
+  /* Цвета */
+  --prs-color-bg: #ffffff;
+  --prs-color-fg: #1f2328;
+  --prs-color-muted: #59636e;
+  --prs-color-accent: #2563eb;
+  --prs-color-border: #d1d9e0;
+  --prs-color-code-bg: #f6f8fa;
+  --prs-color-table-header-bg: #eef1f4;
+  --prs-color-quote-border: var(--prs-color-accent);
+
+  /* Отступы (px) */
+  --prs-space-slide: 96px;
+  --prs-space-title: 24px;
+  --prs-space-element: 24px;
+  --prs-space-column: 64px;
+
+  /* Код */
+  --prs-code-radius: 12px;
+  --prs-code-padding: 24px;
+  --prs-code-theme: github-light;
+
+  /* Таблицы */
+  --prs-table-border-width: 1px;
+  --prs-table-cell-pad-x: 20px;
+  --prs-table-cell-pad-y: 12px;
+
+  /* Формулы */
+  --prs-math-scale-inline: 1;
+  --prs-math-color: var(--prs-color-fg);
+
+  /* Диаграммы */
+  --prs-mermaid-theme: base;
+
+  /* Холст (в v1 не переопределяется) */
+  --prs-canvas-width: 1920px;
+  --prs-canvas-height: 1080px;
+}

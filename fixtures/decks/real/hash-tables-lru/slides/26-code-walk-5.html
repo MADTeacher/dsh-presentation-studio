@@ -1,0 +1,22 @@
+---
+id: code-walk-5
+layout: code-walk
+title: "Рехеширование: переносим все ключи заново"
+notes: |2-
+  Это рехеширование для нашей таблицы с открытой адресацией. Сначала сохраняем старые пары в список old = list(zip(self.keys, self.vals)) — это снимок до перезаписи. Затем заменяем m, keys и vals новыми пустыми массивами длины new_m. После этого проходим по снимку: если ключ не None и не TOMBSTONE, вставляем пару заново через self.put — он уже использует новое значение self.m. Надгробия просто отбрасываем, поэтому рехеширование заодно лечит таблицу от их накопления. Стоимость O(n + m): m — длина старого массива, n — число живых ключей. Амортизированная оценка O(1) получается, если новый размер в два раза больше и порог load factor позволяет сделать достаточно вставок до следующего ресайза. Для цепочек рехеширование выглядит так же: создаём новый массив списков и заново раскладываем пары.
+---
+<h2 data-slot="title" data-id="title">Рехеширование: переносим все ключи заново</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-python">def resize(self, new_m: int) -> None:
+    old = list(zip(self.keys, self.vals))
+    self.m = new_m
+    self.keys = [None] * new_m
+    self.vals = [None] * new_m
+    for key, value in old:
+        if key not in (None, TOMBSTONE):
+            self.put(key, value)</code></pre>
+<ul data-slot="notes" data-id="notes">
+  <li data-id="n1">Старые пары сохраняем в список <code>old</code>.</li>
+  <li data-id="n2">Каждый живой ключ вставляем заново через <code>put</code>.</li>
+  <li data-id="n3">Надгробия не переносим — они исчезают.</li>
+  <li data-id="n4">Стоимость $O(n + m)$; амортизированно — $O(1)$ на вставку.</li>
+</ul>

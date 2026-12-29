@@ -1,0 +1,25 @@
+---
+id: loop-vs-recursion
+layout: comparison
+title: Цикл или рекурсия
+notes: |
+  Сравнить два подхода. Спросить аудиторию, какой вариант проще доказать.
+  Рекурсивная версия ближе к определению, но требует базового случая.
+---
+<h2 data-slot="title" data-id="title">Цикл или рекурсия</h2>
+<div data-slot="left" data-id="left">
+  <h3>Цикл</h3>
+  <ul>
+    <li data-id="left-1">Постоянная дополнительная память</li>
+    <li data-id="left-2">Нет расходов на вызовы функций</li>
+    <li data-id="left-3">Границы меняются вручную</li>
+  </ul>
+</div>
+<div data-slot="right" data-id="right">
+  <h3>Рекурсия</h3>
+  <ul>
+    <li data-id="right-1">Ближе к математическому описанию</li>
+    <li data-id="right-2">Нужен базовый случай</li>
+    <li data-id="right-3">Глубина — $O(\log n)$</li>
+  </ul>
+</div>

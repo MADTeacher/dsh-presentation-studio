@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "limits": {
+    "promptTokens": 2000,
+    "promptChars": 7984,
+    "guideChars": 7800,
+    "charsPerToken": 4,
+    "blockOverhead": 4
+  },
+  "prompt": {
+    "chars": 5346,
+    "bytes": 5380,
+    "words": 871,
+    "lines": 58,
+    "tokens": 1341,
+    "sha256": "957bf4d129b4b473a471536d046198e3fbaffb956c474b675450508e06b94996"
+  },
+  "guides": {
+    "process": {
+      "chars": 7750,
+      "bytes": 7766,
+      "tokens": 1938,
+      "sha256": "f19f3349cd68ff1b08273cab5c20ff05cb03d848b979f9db66b84993b87c1f0b"
+    },
+    "layouts": {
+      "chars": 7762,
+      "bytes": 8921,
+      "tokens": 1941,
+      "sha256": "f245608effc6c33907e67badb2fcff07f0df2090ed8737f305a1c8c6d310b7eb"
+    },
+    "conventions": {
+      "chars": 7760,
+      "bytes": 7808,
+      "tokens": 1940,
+      "sha256": "2dc0a51b439e68e4a8097f62c3a2b5640389eb62edb9c9c2295be399b5c5d6fc"
+    },
+    "style": {
+      "chars": 7621,
+      "bytes": 7969,
+      "tokens": 1906,
+      "sha256": "b9bbcd78af7f4f836a788c368dc77e9ca98ad8596446aececdbc1a654526afa3"
+    },
+    "code-math-diagrams": {
+      "chars": 7792,
+      "bytes": 7830,
+      "tokens": 1948,
+      "sha256": "ed08884d860915b65dbe2973467eeb7717141f32ab9a0717ffe5de3ad4f972a3"
+    },
+    "ingest": {
+      "chars": 7321,
+      "bytes": 7363,
+      "tokens": 1831,
+      "sha256": "a8e631eccbd4f83ec21e1cbb9babc0d4cef719d204e2562a0f9b0b2c74a836d7"
+    },
+    "export": {
+      "chars": 4789,
+      "bytes": 4796,
+      "tokens": 1198,
+      "sha256": "e454be531212e61d87479c05c7c48eb822e3131d4c570180f2c5ebaae0811b89"
+    },
+    "troubleshooting": {
+      "chars": 7794,
+      "bytes": 7808,
+      "tokens": 1949,
+      "sha256": "dbb1c2f10efcaddd5e838c55595cc2ea2c552f1bcab2518adfeae4c35cfdccea"
+    },
+    "free-and-locked": {
+      "chars": 7796,
+      "bytes": 7824,
+      "tokens": 1949,
+      "sha256": "e7ea7b391fb581a230a3b749d6b46740846331fa93df87de1d0863679a505a70"
+    }
+  },
+  "skillMd": {
+    "chars": 6142,
+    "bytes": 6176,
+    "tokens": 1536,
+    "sha256": "2088884b20e12d1dc6b6f0d8e451b0cd11911e3813a44b5242350e7a4d15b452"
+  },
+  "examples": {
+    "count": 15,
+    "totalChars": 5234
+  },
+  "total": {
+    "chars": 71731,
+    "bytes": 73465,
+    "tokens": 17941
+  }
+}

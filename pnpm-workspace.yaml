@@ -1,0 +1,18 @@
+packages:
+  - 'packages/*'
+
+# pnpm 12 records build-script approvals here. Only esbuild (pulled in by vite/vitest)
+# runs a postinstall; Playwright browsers are NOT downloaded by `pnpm install`.
+allowBuilds:
+  esbuild: true
+
+# Scoped override — deliberate tech debt, see ADR-07 «Override (осознанный техдолг)».
+# ESLint 10 (via @eslint/config-array) and typescript-estree ≥ 8.60 require minimatch ^10|^11,
+# which is BlueOak-1.0.0 (outside the SPEC §18 allowlist). minimatch@9.0.5 is ISC and exposes
+# the same API those parents use. Global override is forbidden: it would silently force v9
+# onto future dependencies. Revisit on every ESLint / typescript-eslint upgrade.
+
+overrides:
+  "eslint@10.17.0>minimatch": 9.0.5
+  "@eslint/config-array@0.23.7>minimatch": 9.0.5
+  "@typescript-eslint/typescript-estree@8.77.0>minimatch": 9.0.5

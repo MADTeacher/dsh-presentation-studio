@@ -1,0 +1,23 @@
+<section class="prs-slide" data-id="merge-sort-python" data-layout="code-full">
+<h2 data-slot="title" data-id="title">Merge sort in Python</h2>
+<pre data-id="code-main" data-slot="code" class="shiki github-light" style="background-color:#fff;color:#24292e"><code class="language-python"><span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> merge_sort</span><span style="color:#24292E">(items: list[</span><span style="color:#005CC5">int</span><span style="color:#24292E">]) -> list[</span><span style="color:#005CC5">int</span><span style="color:#24292E">]:</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(items) </span><span style="color:#D73A49">&#x3C;=</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">:</span></span>
+<span class="line"><span style="color:#D73A49">        return</span><span style="color:#24292E"> items</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">    mid </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(items) </span><span style="color:#D73A49">//</span><span style="color:#005CC5"> 2</span></span>
+<span class="line"><span style="color:#24292E">    left </span><span style="color:#D73A49">=</span><span style="color:#24292E"> merge_sort(items[:mid])</span></span>
+<span class="line"><span style="color:#24292E">    right </span><span style="color:#D73A49">=</span><span style="color:#24292E"> merge_sort(items[mid:])</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">    merged: list[</span><span style="color:#005CC5">int</span><span style="color:#24292E">] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> []</span></span>
+<span class="line"><span style="color:#24292E">    i </span><span style="color:#D73A49">=</span><span style="color:#24292E"> j </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> 0</span></span>
+<span class="line"><span style="color:#D73A49">    while</span><span style="color:#24292E"> i </span><span style="color:#D73A49">&#x3C;</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(left) </span><span style="color:#D73A49">and</span><span style="color:#24292E"> j </span><span style="color:#D73A49">&#x3C;</span><span style="color:#005CC5"> len</span><span style="color:#24292E">(right):</span></span>
+<span class="line"><span style="color:#D73A49">        if</span><span style="color:#24292E"> left[i] </span><span style="color:#D73A49">&#x3C;=</span><span style="color:#24292E"> right[j]:</span></span>
+<span class="line"><span style="color:#24292E">            merged.append(left[i]); i </span><span style="color:#D73A49">+=</span><span style="color:#005CC5"> 1</span></span>
+<span class="line"><span style="color:#D73A49">        else</span><span style="color:#24292E">:</span></span>
+<span class="line"><span style="color:#24292E">            merged.append(right[j]); j </span><span style="color:#D73A49">+=</span><span style="color:#005CC5"> 1</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> merged </span><span style="color:#D73A49">+</span><span style="color:#24292E"> left[i:] </span><span style="color:#D73A49">+</span><span style="color:#24292E"> right[j:]</span></span></code></pre>
+<aside class="notes">
+Read the recursion aloud: split, sort both halves, merge.
+Ask why the merge step is linear and why the recursion depth is logarithmic.
+</aside>
+</section>

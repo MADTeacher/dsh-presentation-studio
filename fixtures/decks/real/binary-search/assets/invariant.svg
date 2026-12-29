@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-label="Инвариант бинарного поиска: a[3] = 12 меньше x = 23, поэтому lo = 4 и зона поиска [4..7]">
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; }
+    .t { font-size: 21px; font-weight: 600; fill: #1f2328; }
+    .x { font-size: 21px; font-weight: 700; fill: #1d4ed8; }
+    .idx { font-size: 15px; fill: #59636e; }
+    .val { font-family: Consolas, "Courier New", monospace; font-size: 28px; font-weight: 700; fill: #1f2328; }
+    .zone { font-size: 16px; font-weight: 600; }
+    .mark { font-family: Consolas, "Courier New", monospace; font-size: 18px; font-weight: 700; }
+    .cap { font-size: 17.5px; font-weight: 600; fill: #1f2328; }
+    .note { font-size: 16.5px; fill: #59636e; }
+    .drop { fill: #fbe4e1; stroke: #c0392b; stroke-width: 1.5; }
+    .keep { fill: #fdf1c2; stroke: #b7791f; stroke-width: 1.5; }
+  </style>
+
+  <!-- Инвариант и искомое значение -->
+  <text x="12" y="29" class="t">Инвариант: если x есть в массиве, его индекс лежит в [lo, hi]</text>
+  <rect x="636" y="8" width="76" height="29" rx="7" fill="#e8efff"/>
+  <text x="674" y="29" text-anchor="middle" class="x">x = 23</text>
+
+  <!-- Индексы -->
+  <text x="80" y="59" text-anchor="middle" class="idx">0</text>
+  <text x="160" y="59" text-anchor="middle" class="idx">1</text>
+  <text x="240" y="59" text-anchor="middle" class="idx">2</text>
+  <text x="320" y="59" text-anchor="middle" class="idx">3</text>
+  <text x="400" y="59" text-anchor="middle" class="idx">4</text>
+  <text x="480" y="59" text-anchor="middle" class="idx">5</text>
+  <text x="560" y="59" text-anchor="middle" class="idx">6</text>
+  <text x="640" y="59" text-anchor="middle" class="idx">7</text>
+
+  <!-- Массив: 0..3 отброшены (a[mid] = 12 < x), 4..7 — зона поиска [lo, hi] -->
+  <rect x="40" y="68" width="80" height="60" class="drop"/>
+  <rect x="120" y="68" width="80" height="60" class="drop"/>
+  <rect x="200" y="68" width="80" height="60" class="drop"/>
+  <rect x="280" y="68" width="80" height="60" class="drop"/>
+  <rect x="360" y="68" width="80" height="60" class="keep"/>
+  <rect x="440" y="68" width="80" height="60" class="keep"/>
+  <rect x="520" y="68" width="80" height="60" class="keep"/>
+  <rect x="600" y="68" width="80" height="60" class="keep"/>
+  <!-- сравниваемый a[mid] -->
+  <rect x="278.5" y="66.5" width="83" height="63" rx="3" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+
+  <text x="80" y="108" text-anchor="middle" class="val">2</text>
+  <text x="160" y="108" text-anchor="middle" class="val">5</text>
+  <text x="240" y="108" text-anchor="middle" class="val">8</text>
+  <text x="320" y="108" text-anchor="middle" class="val">12</text>
+  <text x="400" y="108" text-anchor="middle" class="val">16</text>
+  <text x="480" y="108" text-anchor="middle" class="val">23</text>
+  <text x="560" y="108" text-anchor="middle" class="val">38</text>
+  <text x="640" y="108" text-anchor="middle" class="val">56</text>
+
+  <!-- Зоны -->
+  <text x="200" y="152" text-anchor="middle" class="zone" fill="#a93226">a[mid] &lt; x → отброшено</text>
+  <text x="520" y="152" text-anchor="middle" class="zone" fill="#8a5a00">зона поиска [lo, hi] = [4..7]</text>
+
+  <!-- Указатели lo / mid / hi -->
+  <polygon points="394,182 406,182 400,168" fill="#0f766e"/>
+  <polygon points="314,182 326,182 320,168" fill="#7c3aed"/>
+  <polygon points="634,182 646,182 640,168" fill="#0f766e"/>
+  <text x="400" y="204" text-anchor="middle" class="mark" fill="#0f766e">lo = 4</text>
+  <text x="320" y="204" text-anchor="middle" class="mark" fill="#7c3aed">mid = 3</text>
+  <text x="640" y="204" text-anchor="middle" class="mark" fill="#0f766e">hi = 7</text>
+
+  <line x1="12" y1="228" x2="708" y2="228" stroke="#d1d9e0" stroke-width="1"/>
+
+  <!-- Трассировка и сохранение инварианта -->
+  <text x="12" y="254" class="cap">a[3] = 12 &lt; x = 23  →  lo = mid + 1 = 4</text>
+  <text x="12" y="281" class="note">Инвариант сохранён: если x есть, его индекс в [4..7]</text>
+</svg>

@@ -1,0 +1,11 @@
+format: 1
+id: algorithms-intro
+title: Introduction to Algorithms
+theme: default
+aspect: "16:9"
+notes: |
+  A fifteen-slide introduction to algorithm analysis for first-year computer science students.
+  One slide per catalog layout; every content type of the v1 subset appears at least once:
+  TypeScript and Python code, inline and display formulas, Mermaid flow and sequence diagrams,
+  a PNG screenshot, a handwritten SVG, a table, a quote, steps with fragments, a comparison,
+  and a free slide with locked elements and its own style.

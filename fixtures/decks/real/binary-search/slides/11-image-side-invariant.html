@@ -1,0 +1,16 @@
+---
+id: invariant-picture
+layout: image-side
+title: Инвариант на массиве
+notes: |
+  Показать схему: красные клетки — отброшенная половина (a[mid] < x), жёлтые — зона поиска [lo, hi].
+  Проговорить трассировку: a[3] = 12 < x = 23, поэтому lo = mid + 1 = 4 и зона сузилась до [4..7].
+  Связать с текстом: сжатие интервала вдвое и даёт логарифмическое время.
+---
+<h2 data-slot="title" data-id="title">Инвариант на массиве</h2>
+<img data-slot="image" data-id="img-invariant" src="../assets/invariant.svg" alt="Схема инварианта: a[3] = 12 &lt; x = 23, поэтому lo = 4 и зона поиска [4..7]" style="object-fit: contain; object-position: top">
+<div data-slot="text" data-id="text-main">
+  <p>Инвариант: <strong>если x есть в массиве, то он лежит в <code>a[lo..hi]</code></strong>.</p>
+  <p>Сравнение с <code>a[mid]</code> делит интервал на две половины; одна из них отбрасывается целиком.</p>
+  <p>Остаётся $hi - lo + 1$ «кандидатов»; после каждой итерации их вдвое меньше — отсюда $O(\log n)$.</p>
+</div>

@@ -1,0 +1,30 @@
+---
+id: code-search
+layout: code-walk
+title: Бинарный поиск на TypeScript
+notes: |
+  Показать комментарии в коде: они объясняют, какую половину мы отбрасываем.
+  Прогнать цикл на массиве из семи элементов и проверить границы.
+---
+<h2 data-slot="title" data-id="title">Бинарный поиск на TypeScript</h2>
+<pre data-slot="code" data-id="code-main"><code class="language-ts">function binarySearch(a: number[], x: number) {
+  // ищем x в отсортированном массиве
+  let lo = 0;
+  let hi = a.length - 1;
+
+  while (lo &lt;= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    // нашли нужный элемент
+    if (a[mid] === x) return mid;
+    // отбрасываем левую половину
+    if (a[mid] &lt; x) lo = mid + 1;
+    else hi = mid - 1; // отбрасываем правую
+  }
+
+  return -1; // элемента нет
+}</code></pre>
+<ul data-slot="notes" data-id="notes">
+  <li data-id="n1">Инвариант: ответ всегда внутри [lo, hi]</li>
+  <li data-id="n2">Каждый шаг отбрасывает половину кандидатов</li>
+  <li data-id="n3">Сложность — $O(\log n)$</li>
+</ul>

@@ -1,0 +1,21 @@
+---
+id: divide-and-conquer
+layout: two-col
+title: Divide and conquer
+notes: |
+  Walk through the three steps on the left, then connect them with the recurrence on the right.
+  Mention that the master theorem solves this recurrence in one line.
+---
+<h2 data-slot="title" data-id="title">Divide and conquer</h2>
+<div data-slot="left" data-id="left">
+  <h3>Three steps</h3>
+  <p><strong>Divide</strong> the problem into smaller subproblems.</p>
+  <p><strong>Conquer</strong> each subproblem recursively.</p>
+  <p><strong>Combine</strong> the partial answers into one.</p>
+</div>
+<div data-slot="right" data-id="right">
+  <h3>Recurrence</h3>
+  <p>Merge sort splits the input in half and merges in linear time:</p>
+  <p>$$T(n) = 2T(n/2) + O(n)$$</p>
+  <p>By the master theorem, $T(n) = O(n \log n)$.</p>
+</div>
